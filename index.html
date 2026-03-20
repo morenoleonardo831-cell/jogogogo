@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Carreira Express</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 15% 15%, #1a0f3f, #0b1027 52%), radial-gradient(circle at 80% 0%, #341f97, transparent 50%), linear-gradient(135deg, #0b1027 0%, #051832 60%, #04203c 100%);
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.18);
+      --text: #f8fbff;
+      --accent: #7cf26c;
+      --accent-2: #ffb347;
+      --danger: #ff5c8d;
+      --muted: #b7c6e8;
+      --shadow: 0 18px 48px rgba(0,0,0,0.42);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { touch-action: manipulation; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+    }
+    .app {
+      width: min(560px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--card-strong);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 28% 32%, #9afc7d, #3bdc8f 55%, #0f8c7a);
+      position: relative;
+      box-shadow: 0 14px 30px rgba(15,140,122,0.35), inset 0 0 0 1px rgba(255,255,255,0.18);
+    }
+    .logo::before, .logo::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.15));
+      mask: linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,1));
+    }
+    .logo::after {
+      inset: 11px 9px 7px 9px;
+      background: linear-gradient(160deg, #0b1227 0%, #0b1227 40%, rgba(11,18,39,0.1) 100%);
+      transform: skew(-4deg);
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .pill {
+      padding: 8px 12px;
+      background: rgba(255,179,71,0.18);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #ffde9e;
+      border: 1px solid rgba(255,179,71,0.5);
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+      color: #d9e6ff;
+      font-size: 15px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 6px 0;
+      letter-spacing: 0.3px;
+    }
+    .value {
+      font-family: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+      font-feature-settings: "tnum", "lnum";
+      font-size: clamp(17px, 4.8vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      margin: 0;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .value.small { font-size: clamp(15px, 4.4vw, 19px); }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: none;
+      color: #061019;
+      background: linear-gradient(135deg, #7cf26c, #4ad86a);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 32px rgba(76,227,119,0.35);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: linear-gradient(135deg, #ffb347, #ff9248);
+      color: #1e1200;
+      box-shadow: 0 12px 32px rgba(255,146,72,0.35);
+    }
+    .btn.danger {
+      background: linear-gradient(135deg, #ff5c8d, #ff2f6f);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(255,47,111,0.38);
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: 15px;
+    }
+    input:focus { outline: 2px solid rgba(94,240,193,0.55); }
+    .mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      gap: 10px;
+    }
+    .timeline {
+      margin-top: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #ff8f70, #ff3d54);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .log {
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+    .log-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .log-item span {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #0b1227;
+    }
+    .chip {
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255,143,112,0.9);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #2a0a1f;
+    }
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .stock-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.8fr 0.8fr 0.9fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+    .text-right { text-align: right; }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.16);
+      color: #0a0a14;
+      font-size: 15px;
+    }
+    .store-section {
+      margin-top: 10px;
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .store-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 6px;
+    }
+    .store-card h4 {
+      margin: 0;
+      font-size: 15px;
+      color: #dce8ff;
+    }
+    .store-card small { color: var(--muted); }
+    .owned-list {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .store-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .team-log {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .team-log-item {
+      font-size: 13px;
+      color: #e2e8f0;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .team-log-item:last-child { border-bottom: none; }
+    .admin-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-box input {
+      background: rgba(255,255,255,0.14);
+      color: #0b1227;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+    .subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .subtab-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      transition: all 0.15s ease;
+      font-size: 13px;
+    }
+    .subtab-btn.active {
+      background: var(--accent-2);
+      color: #0b1227;
+      border-color: rgba(251,191,36,0.7);
+      box-shadow: 0 8px 22px rgba(251,191,36,0.35);
+    }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7cf26c, #4ad86a);
+      color: #0b1227;
+      border-color: rgba(124,242,108,0.7);
+      box-shadow: 0 10px 30px rgba(124,242,108,0.35);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .ranking-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .rank-row.rival {
+      border-color: rgba(124,242,108,0.35);
+      box-shadow: 0 10px 28px rgba(124,242,108,0.20);
+    }
+    .rank-row.player {
+      border-color: rgba(255,179,71,0.5);
+      box-shadow: 0 10px 28px rgba(255,179,71,0.25);
+    }
+    .rank-name {
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      color: #e8f3ff;
+    }
+    .rank-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .rank-worth {
+      font-family: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+      font-weight: 700;
+      color: #f4fbff;
+    }
+    .rank-change.positive { color: #7cf26c; }
+    .rank-change.negative { color: #ff8f70; }
+    .rank-chip {
+      margin-left: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(124,242,108,0.18);
+      border: 1px solid rgba(124,242,108,0.4);
+      color: #d8ffe1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .rank-chip.player {
+      background: rgba(255,179,71,0.2);
+      border-color: rgba(255,179,71,0.5);
+      color: #ffe2b1;
+    }
+    .pilot-progress {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .pilot-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #7cf26c, #4ad86a);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .pilot-log {
+      max-height: 160px;
+      overflow-y: auto;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .pilot-log-item { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .pilot-log-item:last-child { border-bottom: none; }
+    .commodity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .commodity-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.7fr 0.7fr 0.8fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .commodity-row .label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 99;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: var(--card-strong);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-width: 560px;
+      width: min(560px, 100%);
+      box-shadow: var(--shadow);
+    }
+    .modal-title {
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #e6efff;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .modal-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .modal-box .label { font-size: 12px; color: var(--muted); margin: 0; }
+    .modal-box .value { font-size: 16px; font-weight: 700; margin: 2px 0 0 0; }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      header { padding: 12px 13px; }
+      .title { font-size: 18px; }
+      .pill { font-size: 12px; padding: 7px 10px; }
+      .card { padding: 12px 13px; }
+      .stat { padding: 10px 12px; }
+      .value { font-size: clamp(16px, 6vw, 20px); }
+      .value.small { font-size: clamp(14px, 5.5vw, 18px); }
+      .tab-btn { font-size: 12px; padding: 9px 6px; }
+      .tabs { gap: 6px; }
+      .rank-row { grid-template-columns: 40px 1fr; }
+      .rank-meta { flex-wrap: wrap; gap: 4px; }
+      .commodity-row { grid-template-columns: 1fr 0.8fr 0.8fr 0.8fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="title">Carreira Express</div>
+      </div>
+      <div class="pill" id="timeLabel">Mês 1 • 2026</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">Visão Geral</button>
+      <button class="tab-btn" data-tab="bank">Banco</button>
+      <button class="tab-btn" data-tab="stocks">Bolsa</button>
+      <button class="tab-btn" data-tab="commodities">Commodities</button>
+      <button class="tab-btn" data-tab="store">Loja</button>
+      <button class="tab-btn" data-tab="business">Empresas</button>
+      <button class="tab-btn" data-tab="realestate">Imobiliária</button>
+      <button class="tab-btn" data-tab="pilot">Piloto</button>
+      <button class="tab-btn" data-tab="football">Time</button>
+      <button class="tab-btn" data-tab="ranking">Ranking</button>
+      <button class="tab-btn" data-tab="history">Histórico</button>
+    </div>
+
+    <div class="stack">
+      <div class="tab-panel active" data-panel="overview">
+        <div class="stats">
+          <div class="stat">
+            <p class="label">Salário mensal</p>
+            <p class="value" id="salary"></p>
+            <div class="hint">Reajuste anual: 7% a 50%</div>
+          </div>
+          <div class="stat">
+            <p class="label">Bolsa • valor da posição</p>
+            <p class="value" id="stockValue"></p>
+            <div class="hint" id="stockPL">P/L: R$ 0</div>
+          </div>
+        <div class="stat">
+          <p class="label">Caixa do clube</p>
+          <p class="value" id="clubCash"></p>
+          <div class="hint">Use a aba Time para detalhes.</div>
+        </div>
+          <div class="stat">
+            <p class="label">Imóveis • patrimônio</p>
+            <p class="value" id="realEstateValue"></p>
+            <div class="hint" id="realEstateRent">Aluguel mensal: R$ 0</div>
+          </div>
+          <div class="stat">
+            <p class="label">Commodities • posição</p>
+            <p class="value" id="cmdValueOverview"></p>
+            <div class="hint" id="cmdPLOv">P/L: R$ 0</div>
+          </div>
+          <div class="stat">
+            <p class="label">Piloto • total de horas</p>
+            <p class="value" id="pilotTotalHours"></p>
+            <div class="hint" id="pilotTitleLabel">—</div>
+          </div>
+          <div class="stat">
+            <p class="label">Empresas • receita mensal</p>
+            <p class="value" id="businessIncome"></p>
+            <div class="hint" id="businessIncomeBreakdown">—</div>
+            <div class="hint" id="businessUnlock">Brasil liberado • Europa/Reino Unido bloqueados</div>
+          </div>
+          <div class="stat">
+            <p class="label">Patrimônio total</p>
+            <p class="value" id="netWorth"></p>
+            <div class="hint">Inclui caixa, investimentos, ações, imóveis, empresas e clube.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tempo do jogo <span class="chip">1 min = 1 mês</span></div>
+          <div class="sub">Use para acelerar ou pausar a simulação.</div>
+          <div class="row">
+            <button class="btn" id="skipMonth">Avançar 1 mês agora</button>
+            <button class="btn secondary" id="toggleClock">Pausar/Retomar relógio</button>
+          </div>
+          <div class="timeline">
+            <div style="display:flex; justify-content:space-between; font-size:13px; color:#dbeafe;">
+              <div id="dayLabel">Dia 1/30</div>
+              <div id="secLabel">Próx. mês em 60s</div>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" id="dayProgress"></div>
+            </div>
+          </div>
+          <div class="hint">Salário é depositado no início de cada mês.</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn danger" id="resetGame">Resetar jogo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="bank">
+        <div class="card">
+          <div class="card-title">Resumo de saldos</div>
+          <div class="stats">
+            <div class="stat">
+              <p class="label">Conta BRL</p>
+              <p class="value" id="bankBRL"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Conta USD</p>
+              <p class="value small" id="bankUSD"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Conta EUR</p>
+              <p class="value small" id="bankEUR"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Conta GBP</p>
+              <p class="value small" id="bankGBP"></p>
+            </div>
+          <div class="stat">
+            <p class="label">Investimentos (1% a.m.)</p>
+            <p class="value" id="bankInvest"></p>
+          </div>
+          <div class="stat">
+            <p class="label">Bolsa</p>
+            <p class="value" id="bankStocks"></p>
+            <div class="hint" id="bankStocksPL">P/L: R$ 0</div>
+          </div>
+          <div class="stat">
+            <p class="label">Commodities</p>
+            <p class="value" id="bankCmd"></p>
+            <div class="hint" id="bankCmdPL">P/L: R$ 0</div>
+          </div>
+          <div class="stat">
+            <p class="label">Caixa do clube</p>
+            <p class="value" id="bankClub"></p>
+          </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Saldos do banco</div>
+          <div class="stats">
+            <div class="stat">
+              <p class="label">Saldo BRL</p>
+              <p class="value" id="brlBalance"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Saldo USD</p>
+              <p class="value small" id="usdBalance"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Saldo EUR</p>
+              <p class="value small" id="eurBalance"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Saldo GBP</p>
+              <p class="value small" id="gbpBalance"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Banco e câmbio <span class="chip">BRL ↔ USD</span></div>
+          <div class="sub">Câmbio dinâmico (varia sozinho). Escolha as contas e converta.</div>
+          <div class="mini">
+            <label>Valor (conforme ação)
+              <input type="number" id="amountInput" min="0" step="100" value="1000">
+            </label>
+            <label>De
+              <select id="convFrom">
+                <option value="BRL" selected>Conta BRL</option>
+                <option value="USD">Conta USD</option>
+                <option value="EUR">Conta EUR</option>
+                <option value="GBP">Conta GBP</option>
+              </select>
+            </label>
+            <label>Para
+              <select id="convTo">
+                <option value="USD" selected>Conta USD</option>
+                <option value="BRL">Conta BRL</option>
+                <option value="EUR">Conta EUR</option>
+                <option value="GBP">Conta GBP</option>
+              </select>
+            </label>
+            <label>Taxa de serviço (%)
+              <input type="number" id="feeInput" min="0" step="0.01" value="2" readonly>
+            </label>
+          </div>
+          <div class="stats" style="margin-top:8px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+            <div class="stat" style="padding:10px 12px;">
+              <p class="label">BRL → 1 USD</p>
+              <p class="value small" id="fxNowUSD"></p>
+              <div class="hint" id="fxAvgUSD">Média 12m: —</div>
+            </div>
+            <div class="stat" style="padding:10px 12px;">
+              <p class="label">BRL → 1 EUR</p>
+              <p class="value small" id="fxNowEUR"></p>
+              <div class="hint" id="fxAvgEUR">Média 12m: —</div>
+            </div>
+            <div class="stat" style="padding:10px 12px;">
+              <p class="label">BRL → 1 GBP</p>
+              <p class="value small" id="fxNowGBP"></p>
+              <div class="hint" id="fxAvgGBP">Média 12m: —</div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="convertNow">Converter agora</button>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="buyUSD">BRL → USD rápido</button>
+            <button class="btn secondary" id="buyEUR">BRL → EUR rápido</button>
+            <button class="btn" id="buyGBP">BRL → GBP rápido</button>
+          </div>
+          <div class="hint" id="fxInfo">Taxa se ajusta todo mês de forma automática.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Impostos anuais</div>
+          <div class="sub">Calculados no fim do ano sobre salário + aluguéis + empresas. Dívidas têm juros de 8% a.a.</div>
+          <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+            <div class="stat">
+              <p class="label">Base acumulada (ano)</p>
+              <p class="value small" id="taxBaseLabel"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Alíquota estimada</p>
+              <p class="value small" id="taxRateLabel"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Imposto do ano</p>
+              <p class="value" id="taxDueLabel"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Dívida acumulada</p>
+              <p class="value" id="taxDebtLabel"></p>
+              <div class="hint">Juros aplicados: <span id="taxInterestLabel"></span></div>
+            </div>
+          </div>
+          <div class="mini">
+            <label>Valor para pagar agora (BRL)
+              <input type="number" id="taxPayInput" min="0" step="1000" value="0">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="payTaxNow">Quitar impostos</button>
+            <button class="btn secondary" id="payTaxCustom">Pagar valor</button>
+          </div>
+          <div class="hint" id="taxHint">Cobrança anual em dezembro.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Admin (senha 0310) <span class="chip">Adicionar BRL</span></div>
+          <div class="admin-box">
+            <input type="password" id="adminPass" placeholder="Senha">
+            <input type="number" id="adminAmount" min="0" step="1000" value="100000" placeholder="Valor BRL">
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="adminAdd">Liberar dinheiro</button>
+          </div>
+          <div class="hint">Use apenas para testes.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Investimentos <span class="chip">1% a.m.</span></div>
+          <div class="sub">Aplique com BRL e resgate a qualquer momento.</div>
+          <div class="row">
+            <button class="btn" id="invest">Aplicar (BRL)</button>
+            <button class="btn secondary" id="redeem">Resgatar para BRL</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="stocks">
+        <div class="card">
+          <div class="card-title">Bolsa de valores <span class="chip">Dividendos até 0,70% a.m.</span></div>
+          <div class="stats">
+            <div class="stat">
+              <p class="label">Valor total da carteira</p>
+              <p class="value" id="stockValue2"></p>
+              <div class="hint" id="stockPL2">P/L: R$ 0</div>
+            </div>
+            <div class="stat">
+              <p class="label">Preço médio da seleção</p>
+              <p class="value small" id="stockPrice"></p>
+              <div class="hint" id="stockShares">0 un</div>
+            </div>
+          </div>
+          <div class="stock-list" id="stockList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Operar ações</div>
+          <div class="mini">
+            <label>Escolha a empresa
+              <select id="stockSelect">
+                <!-- opções preenchidas via JS -->
+              </select>
+            </label>
+            <label>Valor para comprar (BRL)
+              <input type="number" id="stockBuyAmount" min="0" step="100" value="1000">
+            </label>
+            <label>Quantidade para vender (ações)
+              <input type="number" id="stockSellQty" min="0" step="0.01" value="0">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="buyStock">Comprar ações</button>
+            <button class="btn secondary" id="sellStock">Vender ações</button>
+          </div>
+          <div class="hint">Preço muda todo mês (pode subir ou cair). Dividendos pagos mensalmente até 0,70% do valor da posição.</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="commodities">
+        <div class="card">
+          <div class="card-title">Commodities <span class="chip">Variação mensal</span></div>
+          <div class="stats">
+            <div class="stat">
+              <p class="label">Valor total da carteira</p>
+              <p class="value" id="cmdValue"></p>
+              <div class="hint" id="cmdPL">P/L: R$ 0</div>
+            </div>
+            <div class="stat">
+              <p class="label">Preço atual</p>
+              <p class="value small" id="cmdPrice">—</p>
+              <div class="hint" id="cmdHolding">0 un</div>
+            </div>
+          </div>
+          <div class="mini" style="margin-top:6px;">
+            <label>Escolha a commodity
+              <select id="cmdSelect"></select>
+            </label>
+            <label>Comprar (valor BRL)
+              <input type="number" id="cmdBuyAmount" min="0" step="1000" value="10000">
+            </label>
+            <label>Vender (quantidade)
+              <input type="number" id="cmdSellQty" min="0" step="0.1" value="1">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="buyCmd">Comprar</button>
+            <button class="btn secondary" id="sellCmd">Vender</button>
+          </div>
+          <div class="commodity-list" id="cmdList"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="store">
+        <div class="card">
+          <div class="card-title">Loja de veículos <span class="chip">Carros • Aviões • Barcos</span></div>
+          <div class="subtabs">
+            <button class="subtab-btn active" data-subtab="cars">Carros</button>
+            <button class="subtab-btn" data-subtab="planes">Aviões</button>
+            <button class="subtab-btn" data-subtab="boats">Barcos</button>
+          </div>
+          <div class="subpanel active" data-subpanel="cars">
+            <div class="store-grid" id="carsGrid"></div>
+            <div class="owned-list" id="carsOwned"></div>
+          </div>
+          <div class="subpanel" data-subpanel="planes">
+            <div class="store-grid" id="planesGrid"></div>
+            <div class="owned-list" id="planesOwned"></div>
+          </div>
+          <div class="subpanel" data-subpanel="boats">
+            <div class="store-grid" id="boatsGrid"></div>
+            <div class="owned-list" id="boatsOwned"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="business">
+        <div class="card">
+          <div class="card-title">Empresas e franquias <span class="chip">Renda mensal</span></div>
+          <div class="sub">Compre empresas para gerar renda recorrente. Cada região usa sua moeda.</div>
+          <div class="mini" style="margin-bottom:8px;">
+            <div class="stat">
+              <p class="label">Região Brasil (BRL)</p>
+              <p class="value small">Liberada</p>
+              <div class="hint">Use saldo BRL</div>
+            </div>
+            <div class="stat">
+              <p class="label">Europa (EUR)</p>
+              <p class="value small" id="unlockEUStatus">Bloqueada</p>
+              <div class="row" style="margin-top:6px;">
+                <button class="btn secondary" id="unlockEU">Liberar (custa €2.000.000)</button>
+              </div>
+            </div>
+            <div class="stat">
+              <p class="label">Reino Unido (GBP)</p>
+              <p class="value small" id="unlockUKStatus">Bloqueada</p>
+              <div class="row" style="margin-top:6px;">
+                <button class="btn secondary" id="unlockUK">Liberar (£2.000.000)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn active" data-subtab="biz-br">Empresas BR</button>
+            <button class="subtab-btn" data-subtab="biz-eu">Empresas EU</button>
+            <button class="subtab-btn" data-subtab="biz-uk">Empresas UK</button>
+          </div>
+
+          <div class="subpanel active" data-subpanel="biz-br">
+            <div class="store-grid" id="bizBrGrid"></div>
+            <div class="owned-list" id="bizBrOwned"></div>
+          </div>
+          <div class="subpanel" data-subpanel="biz-eu">
+            <div class="store-grid" id="bizEuGrid"></div>
+            <div class="owned-list" id="bizEuOwned"></div>
+          </div>
+          <div class="subpanel" data-subpanel="biz-uk">
+            <div class="store-grid" id="bizUkGrid"></div>
+            <div class="owned-list" id="bizUkOwned"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Empresas adquiridas</div>
+          <div class="owned-list" id="companiesOwned">Nenhuma empresa.</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="realestate">
+        <div class="card">
+          <div class="card-title">Imobiliária <span class="chip">Aluguel mensal realista</span></div>
+          <div class="store-grid" id="reGrid"></div>
+          <div class="owned-list" id="reOwned" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="pilot">
+        <div class="card">
+          <div class="card-title">Carreira de Piloto <span class="chip">Particular → Comercial → Jato</span></div>
+          <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(160px,1fr));">
+            <div class="stat">
+              <p class="label">Etapa atual</p>
+              <p class="value" id="pilotStageLabel"></p>
+              <div class="hint" id="pilotMonthsLabel"></div>
+            </div>
+            <div class="stat">
+              <p class="label">Horas em progresso</p>
+              <p class="value" id="pilotHoursLabel"></p>
+              <div class="pilot-progress"><div class="pilot-bar" id="pilotBar"></div></div>
+            </div>
+            <div class="stat">
+              <p class="label">Total de horas voadas</p>
+              <p class="value" id="pilotTotalHours"></p>
+            </div>
+            <div class="stat">
+              <p class="label">Renda aérea estimada</p>
+              <p class="value" id="pilotIncome"></p>
+              <div class="hint" id="pilotCompanyLabel"></div>
+            </div>
+          </div>
+          <div class="mini" style="margin-top:8px;">
+            <label>Comprar horas de voo (R$ 2.000/h)
+              <input type="number" id="pilotHourBuy" min="1" step="1" value="5">
+            </label>
+            <label>Planejar voo do mês (máx 50h)
+              <input type="number" id="pilotMonthlyHours" min="1" max="50" step="1" value="20">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="startPilotGround">Iniciar curso inicial (6 meses)</button>
+            <button class="btn secondary" id="buyPilotHours">Comprar horas</button>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="startCommercial">Curso piloto comercial (200h)</button>
+            <button class="btn secondary" id="upgradeJet">Habilitação jato</button>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="flyPilot">Voar na companhia (paga)</button>
+          </div>
+          <div class="pilot-log" id="pilotLog"></div>
+          <div class="hint">Fluxo: pagar curso inicial → acumular 40h → pagar curso comercial (200h) → trabalhar em companhia aérea → opcional: habilitação jato para ganhar mais.</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="football">
+        <div class="card">
+          <div class="card-title">Time de Futebol <span class="chip">Campeonato Brasileiro</span></div>
+          <div class="mini">
+            <label>Escolha um clube para comprar (R$ 200M - R$ 1B)
+              <select id="teamSelect"></select>
+            </label>
+            <label>Valor para investir no time (BRL)
+              <input type="number" id="teamInvestAmount" min="0" step="1000000" value="5000000">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="buyTeam">Comprar time</button>
+            <button class="btn secondary" id="investTeam">Investir no time</button>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="buildStadium">Construir estádio</button>
+            <button class="btn secondary" id="signSponsor">Assinar patrocínio</button>
+          </div>
+          <div class="mini" style="margin-top:6px;">
+            <label>Transferir entre contas (BRL ↔ Caixa do clube)
+              <input type="number" id="clubTransferAmount" min="0" step="100000" value="1000000">
+            </label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn" id="depositClub">Depositar no clube</button>
+            <button class="btn secondary" id="withdrawClub">Sacar do clube</button>
+          </div>
+          <div class="owned-list" id="teamInfo" style="margin-top:10px;">Nenhum time comprado.</div>
+          <div class="team-log" id="teamLog"></div>
+          <div class="section-title" style="margin-top:10px;">Tabela do Brasileirão</div>
+          <div class="stock-list" id="leagueTable"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="ranking">
+        <div class="card">
+          <div class="card-title">Ranking mundial dos mais ricos <span class="chip">Atualiza todo mês</span></div>
+          <div class="sub">Top 30 bilionários globais (valores em BRL). Os 5 líderes reagem ao seu patrimônio para manter a disputa acirrada.</div>
+          <div class="ranking-head">
+            <div class="badge">Seu ranking: <span id="playerRank">—</span></div>
+            <div class="badge">Seu patrimônio: <span id="playerNetRanking">—</span></div>
+          </div>
+          <div class="ranking-list" id="richList"></div>
+          <div class="hint">Quanto mais você enriquece, mais agressivos ficam os 5 primeiros para te alcançar.</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="history">
+        <div class="card">
+          <div class="card-title">Histórico</div>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="taxModal">
+    <div class="modal-card">
+      <div class="modal-title">Imposto anual</div>
+      <div class="sub" id="taxModalSummary">—</div>
+      <div class="modal-grid">
+        <div class="modal-box">
+          <p class="label">Base tributável</p>
+          <p class="value" id="taxModalBase">R$ 0</p>
+        </div>
+        <div class="modal-box">
+          <p class="label">Total a pagar (imposto + dívida)</p>
+          <p class="value" id="taxModalDue">R$ 0</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" id="taxModalPay">Pagar agora</button>
+        <button class="btn secondary" id="taxModalClose">Pagar depois</button>
+      </div>
+      <div class="hint">Se não pagar agora, vira dívida com juros de 8% ao ano.</div>
+    </div>
+  </div>
+
+  <script>
+    // Evita zoom por gesto, duplo clique ou atalhos de teclado
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (e.ctrlKey && (k === '+' || k === '=' || k === '-' || k === '_' || k === '0')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('dblclick', (e) => e.preventDefault());
+
+    const fmtBRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const fmtUSD = v => v.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    const fmtEUR = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'EUR' });
+    const fmtGBP = v => v.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' });
+    const fmtByCurrency = (v, c='BRL') => c === 'USD' ? fmtUSD(v) : c === 'EUR' ? fmtEUR(v) : c === 'GBP' ? fmtGBP(v) : fmtBRL(v);
+
+    const SALARY_CAP = 70000;
+    const STORAGE_KEY = 'carreira-express-state';
+    const ADMIN_PASS = '0310';
+    const SEASON_START_MONTH = 3; // março
+    const SEASON_END_MONTH = 12;  // dezembro
+    const STADIUM_COST = 500000000;
+    const FX_USD_BASE = 5.1574; // referência 20/03/2026
+    const FX_EUR_BASE = 5.9916;
+    const FX_GBP_BASE = 6.8948;
+    const FX_USD_MIN = 3.8, FX_USD_MAX = 7.5;
+    const FX_EUR_MIN = 4.5, FX_EUR_MAX = 8.0;
+    const FX_GBP_MIN = 5.2, FX_GBP_MAX = 8.5;
+    const FX_MONTH_VOL = 0.025; // variação mensal alvo ~2,5%
+    const FEE_MIN = 1.2;
+    const FEE_MAX = 3.5;
+    const TAX_INTEREST = 0.08; // juros anuais sobre impostos atrasados
+    const CMD_MONTH_VOL = 0.06; // commodities podem oscilar até ~6% ao mês
+    const PILOT_GROUND_COST = 120000;
+    const PILOT_GROUND_MONTHS = 6;
+    const PILOT_HOURLY_COST = 2000;
+    const PILOT_PRIVATE_HOURS = 40;
+    const PILOT_COMM_HOURS = 200;
+    const PILOT_COMM_COST = 150000;
+    const PILOT_JET_COST = 300000;
+    const PILOT_BASE_PAY_MIN = 700;
+    const PILOT_BASE_PAY_MAX = 1100;
+    const PILOT_JET_PAY_MIN = 1500;
+    const PILOT_JET_PAY_MAX = 2200;
+    const PILOT_DEFAULT_MONTHLY_HOURS = 20;
+    const PILOT_MAX_MONTHLY_HOURS = 50;
+    const PILOT_PROMOS = [
+      { hours: 300, title: 'Primeiro Oficial', bump: 0.12 },
+      { hours: 600, title: 'Senior FO', bump: 0.15 },
+      { hours: 1000, title: 'Comandante', bump: 0.20 }
+    ];
+    const RICH_NAMES = [
+      'Helena Duarte','Mateus Prado','Olivia Martins','Arthur Fontes','Chiara Silveira',
+      'Leonardo Vilela','Noah Campos','Isabela Toledo','Ethan Moura','Maya Moretti',
+      'Yuri Cavalcanti','Sofia Diniz','Caio Ferraz','Bianca Azevedo','Henrique Paiva',
+      'Valentina Rios','Davi Queiroz','Clara Montenegro','Gabriel Lacerda','Lia Teixeira',
+      'Samuel Rezende','Luna Farias','Otávio Albuquerque','Giovana Peixoto','Ian Fraga',
+      'Manuela Tavares','Rafael Lisboa','Camila Guedes','Eduardo Franco','Fernanda Coelho'
+    ];
+
+    function baseStocks() {
+      return [
+        { ticker: 'VALE3', name: 'Vale', price: rand(40, 80), shares: 0, invested: 0 },
+        { ticker: 'PETR4', name: 'Petrobras', price: rand(25, 45), shares: 0, invested: 0 },
+        { ticker: 'ITUB4', name: 'Itaú Unibanco', price: rand(20, 35), shares: 0, invested: 0 },
+        { ticker: 'ABEV3', name: 'Ambev', price: rand(12, 25), shares: 0, invested: 0 }
+      ];
+    }
+
+    function baseCommodities() {
+      return [
+        { ticker: 'GOLD', name: 'Ouro (oz)', price: rand(9500, 12500), unit: 'oz', qty: 0, invested: 0 },
+        { ticker: 'SILV', name: 'Prata (oz)', price: rand(110, 180), unit: 'oz', qty: 0, invested: 0 },
+        { ticker: 'OIL',  name: 'Petróleo Brent (barril)', price: rand(350, 520), unit: 'bbl', qty: 0, invested: 0 },
+        { ticker: 'NGAS', name: 'Gás Natural (MMBtu)', price: rand(25, 55), unit: 'mmbtu', qty: 0, invested: 0 },
+        { ticker: 'CORN', name: 'Milho (saca 60kg)', price: rand(65, 95), unit: 'saca', qty: 0, invested: 0 }
+      ];
+    }
+
+    function baseRichList() {
+      const start = 1600000000000; // ~US$ 320B convertidos para BRL
+      const decay = 0.90;
+      return RICH_NAMES.map((name, i) => {
+        const worth = Math.round(start * Math.pow(decay, i) * rand(0.92, 1.08));
+        return { id: `rich-${i}`, name, worth, lastChange: 0, rival: i < 5 };
+      });
+    }
+
+    const teamsCatalog = [
+      { id: 'flamengo', name: 'Flamengo', price: 1000000000, baseRating: 88, monthlyCost: 42000000 },
+      { id: 'palmeiras', name: 'Palmeiras', price: 950000000, baseRating: 87, monthlyCost: 40000000 },
+      { id: 'corinthians', name: 'Corinthians', price: 750000000, baseRating: 80, monthlyCost: 34000000 },
+      { id: 'saopaulo', name: 'São Paulo', price: 650000000, baseRating: 82, monthlyCost: 32000000 },
+      { id: 'fluminense', name: 'Fluminense', price: 420000000, baseRating: 78, monthlyCost: 26000000 },
+      { id: 'vasco', name: 'Vasco', price: 320000000, baseRating: 74, monthlyCost: 22000000 },
+      { id: 'bahia', name: 'Bahia', price: 260000000, baseRating: 72, monthlyCost: 20000000 },
+      { id: 'atleticomg', name: 'Atlético-MG', price: 820000000, baseRating: 85, monthlyCost: 36000000 },
+      { id: 'gremio', name: 'Grêmio', price: 520000000, baseRating: 79, monthlyCost: 25000000 },
+      { id: 'botafogo', name: 'Botafogo', price: 480000000, baseRating: 78, monthlyCost: 24000000 },
+      { id: 'athletico', name: 'Athletico-PR', price: 460000000, baseRating: 77, monthlyCost: 23000000 },
+      { id: 'bragantino', name: 'RB Bragantino', price: 440000000, baseRating: 76, monthlyCost: 22500000 },
+      { id: 'internacional', name: 'Internacional', price: 550000000, baseRating: 80, monthlyCost: 26000000 },
+      { id: 'fortaleza', name: 'Fortaleza', price: 300000000, baseRating: 74, monthlyCost: 20000000 },
+      { id: 'santos', name: 'Santos', price: 380000000, baseRating: 75, monthlyCost: 21000000 },
+      { id: 'cruzeiro', name: 'Cruzeiro', price: 350000000, baseRating: 74, monthlyCost: 20500000 },
+      { id: 'cuiaba', name: 'Cuiabá', price: 220000000, baseRating: 70, monthlyCost: 16000000 },
+      { id: 'goias', name: 'Goiás', price: 210000000, baseRating: 69, monthlyCost: 15500000 },
+      { id: 'america', name: 'América-MG', price: 200000000, baseRating: 68, monthlyCost: 15000000 },
+      { id: 'coritiba', name: 'Coritiba', price: 205000000, baseRating: 68, monthlyCost: 15200000 }
+    ];
+
+    const storeCatalog = {
+      cars: [
+        // Valores aproximados em BRL (tabelas 2024/2025)
+        { id: 'car-corolla', name: 'Toyota Corolla Altis 2024', price: 199000 }, // Altis Premium ~199.990
+        { id: 'car-compass', name: 'Jeep Compass Limited 2024', price: 270000 }, // até ~270k
+        { id: 'car-bmwx6', name: 'BMW X6 xDrive40i 2025', price: 887950 }, // preço público sugerido 887.950
+        { id: 'car-civic', name: 'Honda Civic Touring 2025', price: 215000 },
+        { id: 'car-tiguan', name: 'VW Tiguan Allspace R-Line', price: 315000 },
+        { id: 'car-porsche-911', name: 'Porsche 911 Carrera', price: 1100000 },
+        { id: 'car-lambo-urus', name: 'Lamborghini Urus S', price: 3200000 },
+        { id: 'car-ferrari-roma', name: 'Ferrari Roma', price: 4200000 },
+        { id: 'car-rolls-ghost', name: 'Rolls-Royce Ghost', price: 5200000 }
+      ],
+      planes: [
+        // Valores aproximados em BRL (câmbio 5,1) de preços reais em USD 2024–2025
+        { id: 'plane-cessna172', name: 'Cessna 172 Skyhawk', price: 1830900 },   // ~US$359k
+        { id: 'plane-sr22', name: 'Cirrus SR22 G7', price: 4308990 },            // US$844.9k base 2024
+        { id: 'plane-praetor500', name: 'Embraer Praetor 500', price: 96874500 }, // US$18.995M 2023/24
+        { id: 'plane-pc12', name: 'Pilatus PC-12 NGX', price: 38600000 }, // ~US$7.6M
+        { id: 'plane-kingair', name: 'Beechcraft King Air 260', price: 31500000 }, // ~US$6.2M
+        { id: 'plane-gulfstream', name: 'Gulfstream G700', price: 390000000 }, // ~US$76M
+        { id: 'plane-falcon8x', name: 'Dassault Falcon 8X', price: 310000000 }, // ~US$60M
+        { id: 'plane-embraer-lineage', name: 'Embraer Lineage 1000E', price: 280000000 } // ~US$54M
+      ],
+      boats: [
+        // Valores aproximados em BRL (2024/2025, câmbio 5,1 e anúncios em BRL/EUR/USD)
+        { id: 'boat-focker255', name: 'Focker 255 GTO', price: 237600 },      // R$ 237.600 (tabela fibraf ort)
+        { id: 'boat-phantom300', name: 'Phantom 300', price: 990000 },        // ~€180k ≈ R$ 0,99M
+        { id: 'boat-schaeferv33', name: 'Schaefer V33', price: 1780000 }      // US$349k ≈ R$ 1,78M
+      ],
+      realestate: [
+        // BRL
+        { id: 're-sp-vilamariana', name: 'Apto 2q Vila Mariana - SP', city: 'São Paulo', price: 950000, rent: 4200, address: 'Rua Domingos de Morais, 1400', currency: 'BRL' },
+        { id: 're-sp-pinheiros', name: 'Apto 3q Pinheiros - SP', city: 'São Paulo', price: 1550000, rent: 7500, address: 'Rua dos Pinheiros, 800', currency: 'BRL' },
+        { id: 're-rj-barra', name: 'Cobertura 3q Barra da Tijuca - RJ', city: 'Rio de Janeiro', price: 2800000, rent: 12500, address: 'Av. Lúcio Costa, 3300', currency: 'BRL' },
+        { id: 're-pr-batel', name: 'Casa 3q Batel - Curitiba', city: 'Curitiba', price: 1200000, rent: 6000, address: 'Alameda Dom Pedro II, 1200', currency: 'BRL' },
+        { id: 're-sc-jurere', name: 'Casa praia 4q Jurerê - Florianópolis', city: 'Florianópolis', price: 4200000, rent: 18000, address: 'Av. dos Búzios, 500', currency: 'BRL' },
+        { id: 're-mg-bhz', name: 'Loft Centro - BH', city: 'Belo Horizonte', price: 680000, rent: 3100, address: 'Av. Afonso Pena, 800', currency: 'BRL' },
+        // USD
+        { id: 're-us-miami', name: 'Condo 2q Brickell - Miami', city: 'Miami', price: 650000, rent: 3000, address: 'Brickell Ave, 1200', currency: 'USD' },
+        { id: 're-us-nyc', name: 'Studio Manhattan - NYC', city: 'New York', price: 950000, rent: 4200, address: 'W 34th St, 200', currency: 'USD' },
+        // EUR
+        { id: 're-es-mad', name: 'Apto 2q Madrid Centro', city: 'Madrid', price: 520000, rent: 1850, address: 'Calle Atocha, 110', currency: 'EUR' },
+        { id: 're-de-berlin', name: 'Loft Kreuzberg - Berlin', city: 'Berlin', price: 480000, rent: 1700, address: 'Skalitzer Str., 45', currency: 'EUR' },
+        { id: 're-pt-porto', name: 'Casa Foz do Douro - Porto', city: 'Porto', price: 650000, rent: 2100, address: 'Av. do Brasil, 900', currency: 'EUR' },
+        // GBP
+        { id: 're-uk-lon', name: 'Flat 1q Canary Wharf - London', city: 'London', price: 780000, rent: 3200, address: 'Bank St, 14', currency: 'GBP' },
+        { id: 're-uk-manc', name: 'Casa 3q Subúrbio - Manchester', city: 'Manchester', price: 420000, rent: 1800, address: 'Oxford Rd, 500', currency: 'GBP' }
+      ]
+    };
+
+    const businessCatalog = {
+      br: [
+        { id: 'br-acai', name: 'Quiosque Açaí', price: 180000, income: 12000 },
+        { id: 'br-salao', name: 'Salão de Beleza Bairro', price: 320000, income: 21000 },
+        { id: 'br-habib', name: "Franquia Habib's", price: 950000, income: 38000 },
+        { id: 'br-smartfit', name: 'Smart Fit Unidade', price: 1800000, income: 75000 },
+        { id: 'br-arezz', name: 'Loja Arezzo', price: 2200000, income: 92000 },
+        { id: 'br-localiza', name: 'Agência Localiza', price: 3500000, income: 150000 },
+        { id: 'br-outback', name: 'Restaurante Outback BR', price: 4200000, income: 185000 },
+        { id: 'br-boticario', name: 'Franquia O Boticário', price: 700000, income: 32000 },
+        { id: 'br-chillibeans', name: 'Quiosque Chilli Beans', price: 450000, income: 24000 },
+        { id: 'br-cacau', name: 'Cacau Show Premium', price: 550000, income: 27000 },
+        { id: 'br-madero', name: 'Restaurante Madero', price: 5200000, income: 215000 },
+        { id: 'br-shopping', name: 'Shopping Center Regional', price: 42000000, income: 1650000 },
+        { id: 'br-usina', name: 'Usina Solar 50MW', price: 68000000, income: 2100000 },
+        { id: 'br-hosp', name: 'Hospital Privado Classe A', price: 120000000, income: 4200000 }
+      ],
+      eu: [
+        { id: 'eu-cafe', name: 'Café de Rua Lisboa', price: 250000, income: 16000 },
+        { id: 'eu-foodtruck', name: 'Food Truck Berlin', price: 420000, income: 28000 },
+        { id: 'eu-zara', name: 'Franquia Zara (ES)', price: 1200000, income: 52000 },
+        { id: 'eu-lidl', name: 'Mercado Lidl (PT)', price: 1500000, income: 67000 },
+        { id: 'eu-ikea', name: 'Showroom IKEA (SE)', price: 2400000, income: 110000 },
+        { id: 'eu-decat', name: 'Loja Decathlon (FR)', price: 1800000, income: 82000 },
+        { id: 'eu-starbucks', name: 'Starbucks Madrid', price: 650000, income: 36000 },
+        { id: 'eu-media', name: 'MediaMarkt Lisboa', price: 1900000, income: 95000 },
+        { id: 'eu-carrefour', name: 'Carrefour City Paris', price: 2100000, income: 105000 },
+        { id: 'eu-data', name: 'Data Center Tier III (DE)', price: 45000000, income: 1650000 },
+        { id: 'eu-port', name: 'Terminal Portuário (PT)', price: 75000000, income: 2400000 },
+        { id: 'eu-wind', name: 'Parque Eólico 100MW (ES)', price: 98000000, income: 3200000 }
+      ],
+      uk: [
+        { id: 'uk-coffee', name: 'Coffee Shop Manchester', price: 220000, income: 15000 },
+        { id: 'uk-kebab', name: 'Kebab Shop Leeds', price: 350000, income: 24000 },
+        { id: 'uk-pret', name: 'Pret A Manger London', price: 1000000, income: 48000 },
+        { id: 'uk-tesco', name: 'Tesco Express', price: 2200000, income: 118000 },
+        { id: 'uk-boots', name: 'Farmácia Boots', price: 1400000, income: 62000 },
+        { id: 'uk-greggs', name: 'Padaria Greggs', price: 900000, income: 43000 },
+        { id: 'uk-nandos', name: "Nando's Birmingham", price: 1200000, income: 60000 },
+        { id: 'uk-subway', name: 'Subway Cambridge', price: 500000, income: 26000 },
+        { id: 'uk-lush', name: 'Loja Lush Bristol', price: 800000, income: 42000 },
+        { id: 'uk-data', name: 'Campus Cloud Londres', price: 52000000, income: 1800000 },
+        { id: 'uk-rail', name: 'Concessão Ferroviária', price: 90000000, income: 3200000 },
+        { id: 'uk-stadium', name: 'Arena Multiuso Manchester', price: 150000000, income: 4800000 }
+      ]
+    };
+
+    const state = {
+      month: 1,
+      year: 2026,
+      salary: startingSalary(),
+      brl: 0,
+      usd: 0,
+      eur: 0,
+      gbp: 0,
+      fxUSD: FX_USD_BASE,
+      fxEUR: FX_EUR_BASE,
+      fxGBP: FX_GBP_BASE,
+      fxUSDHistory: Array(12).fill(FX_USD_BASE),
+      fxEURHistory: Array(12).fill(FX_EUR_BASE),
+      fxGBPHistory: Array(12).fill(FX_GBP_BASE),
+      fxUSDChange: 0,
+      fxEURChange: 0,
+      fxGBPChange: 0,
+      feeRate: rand(FEE_MIN, FEE_MAX),
+      feeHistory: [],
+      invest: 0,
+      companies: [],
+      unlockEU: false,
+      unlockUK: false,
+      stocks: baseStocks(),
+      cars: [],
+      planes: [],
+      boats: [],
+      properties: [],
+      team: null,
+      league: [],
+      richList: baseRichList(),
+      commodities: baseCommodities(),
+      pilotStage: 'none',
+      pilotMonthsLeft: 0,
+      pilotHoursCurrent: 0,
+      pilotTargetHours: 0,
+      pilotTotalHours: 0,
+      pilotPayPerHour: 0,
+      pilotMonthlyHours: PILOT_DEFAULT_MONTHLY_HOURS,
+      pilotCompany: '',
+      pilotJetRated: false,
+      pilotTotalEarned: 0,
+      pilotFlownMonth: 0,
+      pilotTitle: 'Aluno',
+      taxableYear: 0,
+      taxBase: 0,
+      taxRate: 0.07,
+      taxDue: 0,
+      taxDebt: 0,
+      taxInterestAccrued: 0,
+      lastTaxYear: 0,
+      running: true,
+      elapsedSec: 0
+    };
+    let isNewGame = true;
+
+    function startingSalary() {
+      // 80% de chance de iniciar entre 15k e 20k, 20% entre 20k e 50k
+      const lowBand = Math.random() < 0.8;
+      const value = lowBand ? rand(15000, 20000) : rand(20000, 50000);
+      return Math.min(SALARY_CAP, Math.round(value));
+    }
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function addTaxable(amountBRL) {
+      if (!amountBRL || amountBRL <= 0) return;
+      state.taxableYear += amountBRL;
+    }
+
+    function addTaxableByCurrency(amount, currency = 'BRL') {
+      if (!amount || amount <= 0) return;
+      const brlEq = convertToBRL(amount, currency);
+      addTaxable(brlEq);
+    }
+
+    function taxRateFor(base) {
+      if (base <= 200000) return 0.07;
+      if (base <= 500000) return 0.12;
+      if (base <= 1000000) return 0.18;
+      if (base <= 5000000) return 0.22;
+      return 0.27;
+    }
+
+    function fxAverage(key) {
+      const hist = Array.isArray(key) ? key : Array.isArray(state[key]) ? state[key] : [];
+      if (!hist.length) return 0;
+      const sum = hist.reduce((s, v) => s + (Number(v) || 0), 0);
+      return sum / hist.length;
+    }
+
+    function evolveFx(pair) {
+      const cfg = {
+        usd: { key: 'fxUSD', hist: 'fxUSDHistory', change: 'fxUSDChange', min: FX_USD_MIN, max: FX_USD_MAX },
+        eur: { key: 'fxEUR', hist: 'fxEURHistory', change: 'fxEURChange', min: FX_EUR_MIN, max: FX_EUR_MAX },
+        gbp: { key: 'fxGBP', hist: 'fxGBPHistory', change: 'fxGBPChange', min: FX_GBP_MIN, max: FX_GBP_MAX },
+      }[pair];
+      if (!cfg) return;
+      const old = state[cfg.key];
+      const delta = rand(-FX_MONTH_VOL, FX_MONTH_VOL);
+      const next = Math.min(cfg.max, Math.max(cfg.min, +(old * (1 + delta)).toFixed(4)));
+      state[cfg.key] = next;
+      state[cfg.change] = ((next - old) / old) * 100;
+      const hist = Array.isArray(state[cfg.hist]) ? state[cfg.hist] : [];
+      hist.push(next);
+      state[cfg.hist] = hist.slice(-12);
+      log(`Câmbio ${pair.toUpperCase()}/BRL variou ${state[cfg.change] >= 0 ? '+' : ''}${state[cfg.change].toFixed(2)}%: R$ ${old.toFixed(4)} → R$ ${next.toFixed(4)}.`);
+    }
+
+    function evolveFeeRate() {
+      const old = state.feeRate || FEE_MIN;
+      const next = +(rand(FEE_MIN, FEE_MAX).toFixed(2));
+      state.feeRate = next;
+      const hist = Array.isArray(state.feeHistory) ? state.feeHistory : [];
+      hist.push(next);
+      state.feeHistory = hist.slice(-12);
+      const diff = ((next - old) / old) * 100;
+      log(`Taxa de serviço ajustada ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%: ${old.toFixed(2)}% → ${next.toFixed(2)}%.`);
+    }
+
+    function getStock(ticker) {
+      return state.stocks.find(s => s.ticker === ticker);
+    }
+
+    function portfolioValue() {
+      return state.stocks.reduce((sum, s) => sum + s.price * s.shares, 0);
+    }
+
+    function portfolioInvested() {
+      return state.stocks.reduce((sum, s) => sum + s.invested, 0);
+    }
+
+    function renderStockList() {
+      const list = document.getElementById('stockList');
+      list.innerHTML = state.stocks.map(s => {
+        const value = s.price * s.shares;
+        const pl = value - s.invested;
+        const plText = `${pl >= 0 ? '+' : ''}${fmtBRL(pl)}`;
+        return `
+          <div class="stock-row">
+            <div><span class="badge">${s.ticker}</span> ${s.name}</div>
+            <div class="text-right">${fmtBRL(s.price)}</div>
+            <div class="text-right">${s.shares.toFixed(2)} un</div>
+            <div class="text-right">${fmtBRL(value)} <span style="color:${pl>=0?'#67e8f9':'#fb7185'}; font-size:12px;">${plText}</span></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshStockSelect() {
+      const sel = document.getElementById('stockSelect');
+      sel.innerHTML = state.stocks.map(s => `<option value="${s.ticker}">${s.ticker} • ${s.name}</option>`).join('');
+    }
+
+    function refreshCmdSelect() {
+      const sel = document.getElementById('cmdSelect');
+      if (!sel) return;
+      sel.innerHTML = state.commodities.map(c => `<option value="${c.ticker}">${c.ticker} • ${c.name}</option>`).join('');
+    }
+
+    function refreshTeamSelect() {
+      const sel = document.getElementById('teamSelect');
+      sel.innerHTML = teamsCatalog.map(t => `<option value="${t.id}">${t.name} • ${fmtBRL(t.price)}</option>`).join('');
+    }
+
+    function resetLeague() {
+      state.league = teamsCatalog.map(t => ({
+        id: t.id,
+        name: t.name,
+        pts: 0,
+        gd: 0,
+        rating: effectiveTeamRating(t.id)
+      }));
+    }
+
+    function effectiveTeamRating(id) {
+      if (state.team && state.team.id === id) return state.team.rating;
+      const base = teamsCatalog.find(t => t.id === id);
+      return base ? base.baseRating : 70;
+    }
+
+    function renderTeamInfo() {
+      const box = document.getElementById('teamInfo');
+      if (!state.team) {
+        box.textContent = 'Nenhum time comprado.';
+        document.getElementById('teamLog').innerHTML = '';
+        return;
+      }
+      const t = state.team;
+      const estagio = t.stadiumBuilt ? 'Estádio próprio' : 'Sem estádio';
+      const sponsor = t.sponsorIncome > 0 ? `${fmtBRL(t.sponsorIncome)} (${t.sponsorMonths} meses restantes)` : 'Sem patrocínio';
+      const estTicket = fmtBRL( estimateTicketIncome(t.rating) );
+      const estStadium = fmtBRL( stadiumMonthlyIncome(t) );
+      box.innerHTML = `
+        <div><strong>${t.name}</strong> • Rating ${t.rating.toFixed(1)}/100</div>
+        <div>Caixa do clube: ${fmtBRL(t.cash)} | Custos mensais: ${fmtBRL(t.monthlyCost)}</div>
+        <div>Receitas estimadas: Base ${fmtBRL(t.baseIncome||0)} + Ingressos ${estTicket} + Estádio ${estStadium} + Patrocínio ${sponsor}</div>
+        <div>Títulos Brasileirão: ${t.titles}</div>
+        <div>Status: ${estagio}${t.stadiumSize?` • Capacidade ${t.stadiumSize.toLocaleString('pt-BR')} assentos`:''}</div>
+      `;
+      renderLeagueTable();
+    }
+
+    function estimateTicketIncome(rating) {
+      return 5000000 + (rating * 80000);
+    }
+
+    function stadiumMonthlyIncome(team) {
+      if (!team.stadiumBuilt || !team.stadiumSize) return 0;
+      const ticketPrice = 70;
+      const occupancy = 0.75 + (team.rating/200); // 0.75 a ~1.24
+      return Math.round(team.stadiumSize * ticketPrice * occupancy);
+    }
+
+    function renderStoreSection(type, gridId, ownedId) {
+      const catalog = storeCatalog[type];
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = catalog.map(item => `
+        <div class="store-card">
+          <h4>${item.name}</h4>
+          <small>${item.id.toUpperCase()}</small>
+          <div><strong>${fmtBRL(item.price)}</strong></div>
+          <div class="store-actions">
+            <button class="btn" data-buy="${type}" data-id="${item.id}">Comprar</button>
+          </div>
+        </div>
+      `).join('');
+
+      const owned = state[type];
+      const ownedBox = document.getElementById(ownedId);
+      if (!owned || owned.length === 0) {
+        ownedBox.textContent = 'Você não possui itens aqui.';
+      } else {
+        const total = owned.reduce((s, it) => s + it.price, 0);
+        ownedBox.textContent = `Você possui ${owned.length} ${owned.length === 1 ? 'item' : 'itens'} • Valor pago: ${fmtBRL(total)}.`;
+      }
+    }
+
+    function renderRealEstate() {
+      const grid = document.getElementById('reGrid');
+      grid.innerHTML = storeCatalog.realestate.map(item => `
+        <div class="store-card">
+          <h4>${item.name}</h4>
+          <small>${item.address} • ${item.city}</small>
+          <div><strong>${fmtByCurrency(item.price, item.currency)}</strong></div>
+          <div class="hint">Aluguel mensal: ${fmtByCurrency(item.rent, item.currency)}</div>
+          <div class="store-actions">
+            <button class="btn" data-buy="realestate" data-id="${item.id}">Comprar</button>
+          </div>
+        </div>
+      `).join('');
+
+      const ownedBox = document.getElementById('reOwned');
+      if (!state.properties || state.properties.length === 0) {
+        ownedBox.textContent = 'Você não possui imóveis.';
+      } else {
+        const total = state.properties.reduce((s, p) => s + convertToBRL(p.price, p.currency), 0);
+        const rentTotal = state.properties.reduce((s, p) => s + convertToBRL(p.rent, p.currency), 0);
+        const list = state.properties.map(p => `${p.name} (${p.city}) • Aluguel ${fmtByCurrency(p.rent, p.currency)}`).join(' | ');
+        ownedBox.textContent = `${state.properties.length} imóveis • Patrimônio ${fmtBRL(total)} • Aluguel mensal ${fmtBRL(rentTotal)}. ${list}`;
+      }
+    }
+
+    function renderBusinessSection(region, gridId, ownedId, unlocked) {
+      const catalog = businessCatalog[region] || [];
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = catalog.map(item => {
+        const priceFmt = region === 'eu' ? fmtEUR(item.price) : region === 'uk' ? fmtGBP(item.price) : fmtBRL(item.price);
+        const incomeFmt = region === 'eu' ? fmtEUR(item.income) : region === 'uk' ? fmtGBP(item.income) : fmtBRL(item.income);
+        return `
+          <div class="store-card">
+            <h4>${item.name}</h4>
+            <small>${region.toUpperCase()} • Receita mensal ${incomeFmt}</small>
+            <div><strong>${priceFmt}</strong></div>
+            <div class="store-actions">
+              <button class="btn" data-buybiz="${region}" data-id="${item.id}" ${!unlocked ? 'disabled' : ''}>Comprar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const owned = state.companies.filter(c => c.region === region);
+      const ownedBox = document.getElementById(ownedId);
+      if (!owned.length) {
+        ownedBox.textContent = unlocked ? 'Nenhuma empresa comprada nesta região.' : 'Bloqueada. Libere para comprar.';
+      } else {
+        const totalPrice = owned.reduce((s, c) => s + c.price, 0);
+        const totalInc = owned.reduce((s, c) => s + c.income, 0);
+        const priceFmt = region === 'eu' ? fmtEUR(totalPrice) : region === 'uk' ? fmtGBP(totalPrice) : fmtBRL(totalPrice);
+        const incFmt = region === 'eu' ? fmtEUR(totalInc) : region === 'uk' ? fmtGBP(totalInc) : fmtBRL(totalInc);
+        ownedBox.textContent = `${owned.length} empresas • Pago: ${priceFmt} • Receita mensal: ${incFmt}`;
+      }
+    }
+
+    function businessIncomeTotals() {
+      const totals = { br: 0, eu: 0, uk: 0 };
+      state.companies.forEach(c => {
+        if (totals[c.region] !== undefined) totals[c.region] += c.income;
+      });
+      const brlEq = totals.br + (totals.eu * state.fxEUR) + (totals.uk * state.fxGBP);
+      return { ...totals, brlEq };
+    }
+
+    function convertToBRL(value, currency = 'BRL') {
+      if (currency === 'USD') return value * state.fxUSD;
+      if (currency === 'EUR') return value * state.fxEUR;
+      if (currency === 'GBP') return value * state.fxGBP;
+      return value;
+    }
+
+    function rentTotals() {
+      const totals = { br: 0, usd: 0, eur: 0, gbp: 0 };
+      if (state.properties) {
+        state.properties.forEach(p => {
+          if (p.currency === 'USD') totals.usd += p.rent;
+          else if (p.currency === 'EUR') totals.eur += p.rent;
+          else if (p.currency === 'GBP') totals.gbp += p.rent;
+          else totals.br += p.rent;
+        });
+      }
+      const brlEq = totals.br
+        + totals.usd * state.fxUSD
+        + totals.eur * state.fxEUR
+        + totals.gbp * state.fxGBP;
+      return { ...totals, brlEq };
+    }
+
+    function renderCompaniesOwned() {
+      const box = document.getElementById('companiesOwned');
+      if (!box) return;
+      if (!state.companies || state.companies.length === 0) {
+        box.textContent = 'Nenhuma empresa comprada ainda.';
+        return;
+      }
+      const fmtMap = { br: fmtBRL, eu: fmtEUR, uk: fmtGBP };
+      const groups = { br: [], eu: [], uk: [] };
+      state.companies.forEach(c => groups[c.region]?.push(c));
+      const parts = [];
+      Object.entries(groups).forEach(([region, list]) => {
+        if (!list.length) return;
+        const label = region === 'br' ? 'BR' : region === 'eu' ? 'EU' : 'UK';
+        const names = list.map(c => `${c.name} (${fmtMap[region](c.income)}/mês)`).join(', ');
+        parts.push(`${label}: ${names}`);
+      });
+      box.textContent = parts.join(' | ');
+    }
+
+    function netWorthBRL() {
+      const cashBRL = state.brl + state.usd * state.fxUSD + state.eur * state.fxEUR + state.gbp * state.fxGBP;
+      const invest = state.invest;
+      const stocksVal = portfolioValue();
+      const reVal = state.properties.reduce((s, p) => s + convertToBRL(p.price, p.currency), 0);
+      const companyVal = state.companies.reduce((s, c) => s + convertToBRL(c.price, c.region === 'eu' ? 'EUR' : c.region === 'uk' ? 'GBP' : 'BRL'), 0);
+      const clubCash = state.team ? state.team.cash : 0;
+      const cmdVal = commodityValue();
+      const liabilities = (state.taxDebt || 0) + (state.taxDue || 0);
+      return cashBRL + invest + stocksVal + reVal + companyVal + clubCash + cmdVal - liabilities;
+    }
+
+    function ensureRichList() {
+      if (!Array.isArray(state.richList) || !state.richList.length) {
+        state.richList = baseRichList();
+      }
+    }
+
+    function pilotLog(msg) {
+      const box = document.getElementById('pilotLog');
+      if (box) {
+        box.innerHTML = `<div class="pilot-log-item">${new Date().toLocaleTimeString()} • ${msg}</div>` + box.innerHTML;
+      }
+      log(`[Piloto] ${msg}`);
+    }
+
+
+    function commodityValue() {
+      if (!state.commodities) return 0;
+      return state.commodities.reduce((s, c) => s + (c.qty || 0) * (c.price || 0), 0);
+    }
+
+    function commodityInvested() {
+      if (!state.commodities) return 0;
+      return state.commodities.reduce((s, c) => s + (c.invested || 0), 0);
+    }
+
+    function getCommodity(ticker) {
+      return state.commodities.find(c => c.ticker === ticker);
+    }
+
+    function updateCommodityPrices() {
+      state.commodities = state.commodities.map(c => {
+        const delta = rand(-CMD_MONTH_VOL, CMD_MONTH_VOL);
+        const next = Math.max(1, c.price * (1 + delta));
+        const change = next - c.price;
+        const updated = { ...c, price: +next.toFixed(2), lastChange: change };
+        return updated;
+      });
+      log('Mercado de commodities atualizado.');
+    }
+
+    function startPilotGround() {
+      if (state.pilotStage !== 'none') { pilotLog('Você já iniciou a jornada de piloto.'); return; }
+      if (state.brl < PILOT_GROUND_COST) { pilotLog('Saldo insuficiente para pagar o curso inicial.'); return; }
+      state.brl -= PILOT_GROUND_COST;
+      state.pilotStage = 'ground';
+      state.pilotMonthsLeft = PILOT_GROUND_MONTHS;
+      state.pilotHoursCurrent = 0;
+      state.pilotTargetHours = PILOT_PRIVATE_HOURS;
+      pilotLog(`Curso inicial pago (${fmtBRL(PILOT_GROUND_COST)}). Duração: ${PILOT_GROUND_MONTHS} meses.`);
+      updateUI();
+      saveState();
+    }
+
+    function canBuyPilotHours() {
+      return state.pilotStage === 'private' || state.pilotStage === 'comm';
+    }
+
+    function buyPilotHours(qty) {
+      if (!canBuyPilotHours()) { pilotLog('Conclua o curso teórico antes de voar.'); return; }
+      if (qty <= 0) return;
+      const cost = qty * PILOT_HOURLY_COST;
+      if (cost > state.brl) { pilotLog('Saldo BRL insuficiente para comprar horas.'); return; }
+      state.brl -= cost;
+      state.pilotHoursCurrent += qty;
+      state.pilotTotalHours += qty;
+      pilotLog(`Comprou ${qty.toFixed(1)}h de voo por ${fmtBRL(cost)}.`);
+      checkPilotProgress();
+      updateUI();
+      saveState();
+    }
+
+    function startCommercialCourse() {
+      if (state.pilotStage !== 'comm-ready') { pilotLog('Você precisa atingir 40h para iniciar o curso comercial.'); return; }
+      if (state.brl < PILOT_COMM_COST) { pilotLog('Saldo insuficiente para o curso comercial.'); return; }
+      state.brl -= PILOT_COMM_COST;
+      state.pilotStage = 'comm';
+      state.pilotHoursCurrent = 0;
+      state.pilotTargetHours = PILOT_COMM_HOURS;
+      pilotLog(`Curso comercial iniciado. Custo ${fmtBRL(PILOT_COMM_COST)}. Voe 200h para concluir.`);
+      updateUI();
+      saveState();
+    }
+
+    function upgradeJetRating() {
+      if (state.pilotStage !== 'job') { pilotLog('Conclua o comercial e esteja empregado para pegar habilitação de jato.'); return; }
+      if (state.pilotJetRated) { pilotLog('Você já tem habilitação de jato.'); return; }
+      if (state.brl < PILOT_JET_COST) { pilotLog('Saldo insuficiente para habilitação de jato.'); return; }
+      state.brl -= PILOT_JET_COST;
+      state.pilotJetRated = true;
+      state.pilotPayPerHour = rand(PILOT_JET_PAY_MIN, PILOT_JET_PAY_MAX);
+      pilotLog(`Habilitação de jato obtida! Novo valor/hora: ${fmtBRL(state.pilotPayPerHour)}.`);
+      updateUI();
+      saveState();
+    }
+
+    function checkPilotProgress() {
+      if (state.pilotStage === 'private' && state.pilotHoursCurrent >= PILOT_PRIVATE_HOURS) {
+        state.pilotStage = 'comm-ready';
+        pilotLog('40h completas! Pague o curso comercial para continuar.');
+      } else if (state.pilotStage === 'comm' && state.pilotHoursCurrent >= PILOT_COMM_HOURS) {
+        // contratar
+        state.pilotStage = 'job';
+        state.pilotCompany = ['Azul','Gol','LATAM','TAP','British Airways','KLM','Lufthansa'][Math.floor(Math.random()*7)];
+        state.pilotPayPerHour = rand(PILOT_BASE_PAY_MIN, PILOT_BASE_PAY_MAX);
+        state.pilotTitle = 'FO Júnior';
+        pilotLog(`Curso comercial concluído! Contratado na ${state.pilotCompany} a ${fmtBRL(state.pilotPayPerHour)}/h. Plano máximo: 50h/mês.`);
+      }
+    }
+
+    function checkPilotPromotion() {
+      const hrs = state.pilotJobHours || 0;
+      const reached = state.pilotPromoReached || 0;
+      for (const promo of PILOT_PROMOS) {
+        if (hrs >= promo.hours && promo.hours > reached) {
+          state.pilotPromoReached = promo.hours;
+          state.pilotPayPerHour = state.pilotPayPerHour * (1 + promo.bump);
+          state.pilotTitle = promo.title;
+          pilotLog(`Promoção: ${promo.title}! Novo valor/hora: ${fmtBRL(state.pilotPayPerHour)}.`);
+        }
+      }
+    }
+
+
+    function evolveRichList(playerNet) {
+      ensureRichList();
+      const high = playerNet > 500000000;   // R$ 500M
+      const ultra = playerNet > 2000000000; // R$ 2B
+      state.richList = state.richList.map((p, idx) => {
+        const rival = idx < 5 || p.rival;
+        let changePct;
+        if (rival) {
+          const chase = playerNet ? (playerNet - p.worth) / Math.max(p.worth, 1) : 0;
+          const chaseBoost = chase > 0 ? Math.min(0.08, chase * 0.35) : Math.max(-0.03, chase * 0.25);
+          changePct = rand(0.012, 0.045) + (high ? chaseBoost : 0);
+          if (ultra) changePct += 0.01;
+          changePct = Math.min(0.10, Math.max(-0.04, changePct));
+          changePct = Math.max(0.008, changePct); // top 5 quase sempre crescem
+        } else {
+          changePct = rand(-0.018, 0.028);
+        }
+        const delta = p.worth * changePct;
+        const worth = Math.max(50000000, Math.min(p.worth + delta, 4000000000000));
+        return { ...p, worth, lastChange: delta };
+      });
+      state.richList.sort((a, b) => b.worth - a.worth);
+      state.richList.forEach((p, i) => { p.rival = i < 5; });
+    }
+
+    function renderRichList(playerNet) {
+      const listEl = document.getElementById('richList');
+      if (!listEl) return;
+      ensureRichList();
+      const combined = [...state.richList, { id: 'player', name: 'Você', worth: playerNet, lastChange: 0, player: true }];
+      combined.sort((a, b) => b.worth - a.worth);
+      const playerIndex = combined.findIndex(p => p.id === 'player');
+      const playerRankEl = document.getElementById('playerRank');
+      if (playerRankEl) playerRankEl.textContent = playerIndex >= 0 ? `#${playerIndex + 1}` : '—';
+      const playerNetEl = document.getElementById('playerNetRanking');
+      if (playerNetEl) playerNetEl.textContent = fmtBRL(playerNet || 0);
+      const rows = combined.slice(0, 31).map((p, i) => {
+        const prev = p.worth - (p.lastChange || 0);
+        const pct = prev > 0 ? (p.lastChange / prev) * 100 : 0;
+        const changeClass = (p.lastChange || 0) >= 0 ? 'positive' : 'negative';
+        const changeLabel = p.player ? '—' : `${(p.lastChange >= 0 ? '+' : '')}${fmtBRL(p.lastChange || 0)} (${pct.toFixed(2)}%)`;
+        const chips = [];
+        if (p.player) chips.push('<span class="rank-chip player">Você</span>');
+        else if (i < 5) chips.push('<span class="rank-chip">Top 5</span>');
+        if (p.rival && !p.player && i < 5) chips.push('<span class="rank-chip">Rival</span>');
+        return `<div class="rank-row ${p.rival && !p.player ? 'rival' : ''} ${p.player ? 'player' : ''}">
+            <div class="badge">${i + 1}º</div>
+            <div>
+              <div class="rank-name">${p.name}${chips.length ? ' ' + chips.join(' ') : ''}</div>
+              <div class="rank-meta">
+                <span class="rank-worth">${fmtBRL(p.worth)}</span>
+                <span class="rank-change ${changeClass}">${changeLabel}</span>
+              </div>
+            </div>
+        </div>`;
+      }).join('');
+      listEl.innerHTML = rows;
+    }
+
+    function renderCommodities() {
+      const listEl = document.getElementById('cmdList');
+      const select = document.getElementById('cmdSelect');
+      if (!listEl || !select) return;
+      select.innerHTML = state.commodities.map(c => `<option value="${c.ticker}">${c.name}</option>`).join('');
+      const totalVal = commodityValue();
+      const totalInv = commodityInvested();
+      const totalPL = totalVal - totalInv;
+      const plText = `${totalPL >= 0 ? '+' : ''}${fmtBRL(totalPL)}`;
+      const cmdValueEl = document.getElementById('cmdValue');
+      if (cmdValueEl) cmdValueEl.textContent = fmtBRL(totalVal);
+      const cmdPLEl = document.getElementById('cmdPL');
+      if (cmdPLEl) cmdPLEl.textContent = `P/L: ${plText}`;
+      const rows = state.commodities.map(c => {
+        const val = (c.qty || 0) * c.price;
+        const pl = val - (c.invested || 0);
+        const prev = c.price - (c.lastChange || 0);
+        const changePct = prev > 0 ? (c.lastChange / prev) * 100 : 0;
+        return `<div class="commodity-row">
+          <div>
+            <div class="rank-name">${c.name}</div>
+            <div class="label">${c.ticker}</div>
+          </div>
+          <div class="text-right">
+            <div class="rank-worth">${fmtBRL(c.price)}</div>
+            <div class="label">${(c.lastChange>=0?'+':'')}${fmtBRL(c.lastChange||0)} (${changePct.toFixed(2)}%)</div>
+          </div>
+          <div class="text-right">
+            <div class="rank-worth">${(c.qty||0).toFixed(2)} ${c.unit||''}</div>
+            <div class="label">Valor: ${fmtBRL(val)}</div>
+          </div>
+          <div class="text-right">
+            <div class="rank-worth">${pl>=0?'+':''}${fmtBRL(pl)}</div>
+            <div class="label">Investido: ${fmtBRL(c.invested||0)}</div>
+          </div>
+        </div>`;
+      }).join('');
+      listEl.innerHTML = rows;
+      const selected = getCommodity(select.value) || state.commodities[0];
+      if (selected) {
+        const priceEl = document.getElementById('cmdPrice');
+        if (priceEl) priceEl.textContent = fmtBRL(selected.price);
+        const holdEl = document.getElementById('cmdHolding');
+        if (holdEl) holdEl.textContent = `${(selected.qty||0).toFixed(2)} ${selected.unit||'un'}`;
+      }
+
+      // Pilot UI
+      const stageMap = {
+        none: 'Não iniciado',
+        ground: 'Curso inicial',
+        private: 'Horas privadas',
+        'comm-ready': 'Pronto curso comercial',
+        comm: 'Horas comerciais',
+        job: 'Piloto comercial',
+      };
+      const stageEl = document.getElementById('pilotStageLabel');
+      if (stageEl) stageEl.textContent = stageMap[state.pilotStage] || '—';
+      const monthsEl = document.getElementById('pilotMonthsLabel');
+      if (monthsEl) {
+        monthsEl.textContent = state.pilotStage === 'ground' ? `${state.pilotMonthsLeft} meses restantes` : '';
+      }
+      const hoursEl = document.getElementById('pilotHoursLabel');
+      if (hoursEl) hoursEl.textContent = `${(state.pilotHoursCurrent||0).toFixed(1)} / ${(state.pilotTargetHours||0).toFixed(1)} h`;
+      const totalHoursEl = document.getElementById('pilotTotalHours');
+      if (totalHoursEl) totalHoursEl.textContent = `${(state.pilotTotalHours||0).toFixed(1)} h`;
+      const bar = document.getElementById('pilotBar');
+      if (bar) {
+        const pct = state.pilotTargetHours ? Math.min(100, (state.pilotHoursCurrent / state.pilotTargetHours) * 100) : 0;
+        bar.style.width = `${pct}%`;
+      }
+      const incomeEl = document.getElementById('pilotIncome');
+      const compEl = document.getElementById('pilotCompanyLabel');
+      const titleEl = document.getElementById('pilotTitleLabel');
+      const monthEl = document.getElementById('pilotMonthHours');
+      if (monthEl) monthEl.textContent = `${(state.pilotFlownMonth||0).toFixed(1)} / ${PILOT_MAX_MONTHLY_HOURS} h`;
+      if (titleEl) titleEl.textContent = state.pilotTitle || '—';
+      if (state.pilotStage === 'job') {
+        const monthlyPlan = Math.min(PILOT_MAX_MONTHLY_HOURS, state.pilotMonthlyHours || PILOT_DEFAULT_MONTHLY_HOURS);
+        const monthly = monthlyPlan * state.pilotPayPerHour;
+        if (incomeEl) incomeEl.textContent = fmtBRL(monthly);
+        if (compEl) compEl.textContent = `${state.pilotCompany || 'Companhia aérea'} • ${fmtBRL(state.pilotPayPerHour)}/h • Plano ${monthlyPlan}h/mês`;
+      } else {
+        if (incomeEl) incomeEl.textContent = '—';
+        if (compEl) compEl.textContent = 'Complete os cursos para ser contratado.';
+      }
+    }
+
+    function renderTaxUI() {
+      const base = state.taxBase || state.taxableYear || 0;
+      const rate = state.taxRate || taxRateFor(base);
+      const due = state.taxDue || 0;
+      const debt = state.taxDebt || 0;
+      const interest = state.taxInterestAccrued || 0;
+      const baseEl = document.getElementById('taxBaseLabel');
+      if (baseEl) baseEl.textContent = fmtBRL(base);
+      const rateEl = document.getElementById('taxRateLabel');
+      if (rateEl) rateEl.textContent = `${(rate * 100).toFixed(1)}%`;
+      const dueEl = document.getElementById('taxDueLabel');
+      if (dueEl) dueEl.textContent = fmtBRL(due);
+      const debtEl = document.getElementById('taxDebtLabel');
+      if (debtEl) debtEl.textContent = fmtBRL(debt);
+      const interestEl = document.getElementById('taxInterestLabel');
+      if (interestEl) interestEl.textContent = fmtBRL(interest);
+      const hint = document.getElementById('taxHint');
+      if (hint) hint.textContent = `Cobrança anual em dezembro. Última apuração: ${state.lastTaxYear || '—'}.`;
+      const payInput = document.getElementById('taxPayInput');
+      if (payInput && (!payInput.value || Number(payInput.value) === 0)) {
+        const targetBase = due + debt;
+        payInput.value = targetBase > 0 ? Math.max(1000, Math.round(targetBase * 0.5)) : 0;
+      }
+      const modalSummary = document.getElementById('taxModalSummary');
+      if (modalSummary) modalSummary.textContent = `Base ${fmtBRL(base)} • Alíquota ${(rate*100).toFixed(1)}% • Devido ${fmtBRL(due)} • Dívida ${fmtBRL(debt)}.`;
+      const modalBase = document.getElementById('taxModalBase');
+      if (modalBase) modalBase.textContent = fmtBRL(base);
+      const modalDue = document.getElementById('taxModalDue');
+      if (modalDue) modalDue.textContent = fmtBRL(due + debt);
+      const pilotHoursInput = document.getElementById('pilotMonthlyHours');
+      if (pilotHoursInput && Number(pilotHoursInput.value) !== Number(state.pilotMonthlyHours)) {
+        pilotHoursInput.value = state.pilotMonthlyHours;
+      }
+    }
+
+    function openTaxModal() {
+      const modal = document.getElementById('taxModal');
+      if (!modal) return;
+      modal.classList.add('active');
+      renderTaxUI();
+    }
+
+    function closeTaxModal() {
+      const modal = document.getElementById('taxModal');
+      if (!modal) return;
+      modal.classList.remove('active');
+    }
+
+    function payTax(amount) {
+      if (!amount || amount <= 0) return;
+      if (state.brl <= 0) { log('Saldo BRL insuficiente para pagar impostos.'); return; }
+      let paying = Math.min(amount, state.brl);
+      state.brl -= paying;
+      let paid = 0;
+      if (state.taxDue > 0) {
+        const portion = Math.min(state.taxDue, paying);
+        state.taxDue -= portion;
+        paying -= portion;
+        paid += portion;
+      }
+      if (paying > 0 && state.taxDebt > 0) {
+        const portion = Math.min(state.taxDebt, paying);
+        state.taxDebt -= portion;
+        paying -= portion;
+        paid += portion;
+      }
+      if (paying > 0) {
+        state.brl += paying; // devolve sobra ao caixa
+      }
+      const pending = state.taxDue + state.taxDebt;
+      if (state.taxDebt <= 0) state.taxInterestAccrued = 0;
+      log(`Pagamento de impostos: ${fmtBRL(paid)}. Restante: ${fmtBRL(pending)}.`);
+      renderTaxUI();
+      saveState();
+      updateUI();
+    }
+
+    function assessTaxes() {
+      // Mover imposto não pago para dívida e aplicar juros
+      if (state.taxDue > 0) {
+        state.taxDebt += state.taxDue;
+        state.taxDue = 0;
+      }
+      if (state.taxDebt > 0) {
+        state.taxInterestAccrued = Math.round(state.taxDebt * TAX_INTEREST);
+        state.taxDebt += state.taxInterestAccrued;
+        log(`Juros sobre impostos atrasados: ${fmtBRL(state.taxInterestAccrued)} adicionados à dívida.`);
+      } else {
+        state.taxInterestAccrued = 0;
+      }
+      const base = state.taxableYear;
+      const rate = taxRateFor(base);
+      const due = Math.round(base * rate);
+      state.taxBase = base;
+      state.taxRate = rate;
+      state.taxDue = due;
+      state.lastTaxYear = state.year;
+      state.taxableYear = 0;
+      log(`Imposto anual (${state.year}): base ${fmtBRL(base)}, alíquota ${(rate*100).toFixed(1)}%, devido ${fmtBRL(due)}.`);
+      renderTaxUI();
+      openTaxModal();
+      saveState();
+    }
+
+    function renderLeagueTable() {
+      const container = document.getElementById('leagueTable');
+      if (!container) return;
+      if (!state.league || state.league.length === 0) {
+        container.innerHTML = '<div class="hint">Tabela será iniciada em março.</div>';
+        return;
+      }
+      const rows = state.league
+        .slice()
+        .sort((a,b) => b.pts - a.pts || b.gd - a.gd || b.rating - a.rating)
+        .map((t, i) => `<div class="stock-row" style="grid-template-columns:40px 1fr 0.6fr 0.6fr">
+            <div class="badge">${i+1}</div>
+            <div>${t.name}</div>
+            <div class="text-right">${t.pts} pts</div>
+            <div class="text-right">Saldo ${t.gd}</div>
+        </div>`).join('');
+      container.innerHTML = rows;
+    }
+
+    function saveState() {
+      const snapshot = {
+        month: state.month,
+        year: state.year,
+        salary: state.salary,
+        brl: state.brl,
+        usd: state.usd,
+        eur: state.eur,
+        gbp: state.gbp,
+        fxUSD: state.fxUSD,
+        fxEUR: state.fxEUR,
+      fxGBP: state.fxGBP,
+      fxUSDHistory: state.fxUSDHistory,
+      fxEURHistory: state.fxEURHistory,
+      fxGBPHistory: state.fxGBPHistory,
+      fxUSDChange: state.fxUSDChange,
+      fxEURChange: state.fxEURChange,
+      fxGBPChange: state.fxGBPChange,
+      feeRate: state.feeRate,
+      feeHistory: state.feeHistory,
+      invest: state.invest,
+      companies: state.companies,
+      unlockEU: state.unlockEU,
+      unlockUK: state.unlockUK,
+      stocks: state.stocks,
+        commodities: state.commodities,
+        pilotStage: state.pilotStage,
+        pilotMonthsLeft: state.pilotMonthsLeft,
+        pilotHoursCurrent: state.pilotHoursCurrent,
+        pilotTargetHours: state.pilotTargetHours,
+        pilotTotalHours: state.pilotTotalHours,
+        pilotPayPerHour: state.pilotPayPerHour,
+        pilotMonthlyHours: state.pilotMonthlyHours,
+        pilotCompany: state.pilotCompany,
+        pilotJetRated: state.pilotJetRated,
+        pilotTotalEarned: state.pilotTotalEarned,
+        cars: state.cars,
+        planes: state.planes,
+        boats: state.boats,
+      properties: state.properties,
+        team: state.team,
+        league: state.league,
+        richList: state.richList,
+        taxableYear: state.taxableYear,
+        taxBase: state.taxBase,
+        taxRate: state.taxRate,
+        taxDue: state.taxDue,
+        taxDebt: state.taxDebt,
+        taxInterestAccrued: state.taxInterestAccrued,
+        lastTaxYear: state.lastTaxYear
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        ['month','year','salary','brl','usd','eur','gbp','invest','fxUSD','fxEUR','fxGBP','fxUSDChange','fxEURChange','fxGBPChange','feeRate'].forEach(k => {
+          if (typeof data[k] === 'number' && !Number.isNaN(data[k])) state[k] = data[k];
+        });
+        state.fxUSDHistory = Array.isArray(data.fxUSDHistory) && data.fxUSDHistory.length ? data.fxUSDHistory.map(Number).filter(v => !Number.isNaN(v)) : Array(12).fill(state.fxUSD || FX_USD_BASE);
+        state.fxEURHistory = Array.isArray(data.fxEURHistory) && data.fxEURHistory.length ? data.fxEURHistory.map(Number).filter(v => !Number.isNaN(v)) : Array(12).fill(state.fxEUR || FX_EUR_BASE);
+        state.fxGBPHistory = Array.isArray(data.fxGBPHistory) && data.fxGBPHistory.length ? data.fxGBPHistory.map(Number).filter(v => !Number.isNaN(v)) : Array(12).fill(state.fxGBP || FX_GBP_BASE);
+        state.feeHistory = Array.isArray(data.feeHistory) ? data.feeHistory.map(Number).filter(v => !Number.isNaN(v)) : [];
+        state.companies = Array.isArray(data.companies) ? data.companies : [];
+        state.unlockEU = !!data.unlockEU;
+        state.unlockUK = !!data.unlockUK;
+        if (Array.isArray(data.stocks)) {
+          state.stocks = data.stocks.map(s => ({
+            ticker: s.ticker,
+            name: s.name,
+            price: Number(s.price) || rand(20,80),
+            shares: Number(s.shares) || 0,
+            invested: Number(s.invested) || 0
+          }));
+        }
+        if (Array.isArray(data.commodities)) {
+          state.commodities = data.commodities.map(c => ({
+            ticker: c.ticker,
+            name: c.name,
+            unit: c.unit || '',
+            price: Number(c.price) || rand(10,100),
+            qty: Number(c.qty) || 0,
+            invested: Number(c.invested) || 0,
+            lastChange: Number(c.lastChange) || 0
+          }));
+        } else {
+          state.commodities = baseCommodities();
+        }
+        state.pilotStage = data.pilotStage || state.pilotStage || 'none';
+        state.pilotMonthsLeft = Number(data.pilotMonthsLeft) || 0;
+        state.pilotHoursCurrent = Number(data.pilotHoursCurrent) || 0;
+        state.pilotTargetHours = Number(data.pilotTargetHours) || 0;
+        state.pilotTotalHours = Number(data.pilotTotalHours) || 0;
+        state.pilotPayPerHour = Number(data.pilotPayPerHour) || 0;
+        state.pilotMonthlyHours = Number(data.pilotMonthlyHours) || PILOT_DEFAULT_MONTHLY_HOURS;
+        state.pilotCompany = data.pilotCompany || '';
+        state.pilotJetRated = !!data.pilotJetRated;
+        state.pilotTotalEarned = Number(data.pilotTotalEarned) || 0;
+        if (!state.pilotTargetHours) {
+          if (state.pilotStage === 'private' || state.pilotStage === 'comm-ready') state.pilotTargetHours = PILOT_PRIVATE_HOURS;
+          else if (state.pilotStage === 'comm' || state.pilotStage === 'job') state.pilotTargetHours = PILOT_COMM_HOURS;
+        }
+        state.cars = Array.isArray(data.cars) ? data.cars : [];
+        state.planes = Array.isArray(data.planes) ? data.planes : [];
+        state.boats = Array.isArray(data.boats) ? data.boats : [];
+        state.properties = Array.isArray(data.properties) ? data.properties : [];
+        state.team = data.team || null;
+        state.league = Array.isArray(data.league) ? data.league : [];
+        if (Array.isArray(data.richList) && data.richList.length) {
+          state.richList = data.richList.map((p, i) => ({
+            id: p.id || `rich-${i}`,
+            name: p.name || RICH_NAMES[i % RICH_NAMES.length],
+            worth: Number(p.worth) || Math.round(1600000000000 * Math.pow(0.9, i)),
+            lastChange: Number(p.lastChange) || 0,
+            rival: !!p.rival && i < 5
+          }));
+        } else {
+          state.richList = baseRichList();
+        }
+        state.taxableYear = Number(data.taxableYear) || 0;
+        state.taxBase = Number(data.taxBase) || 0;
+        state.taxRate = Number(data.taxRate) || state.taxRate;
+        state.taxDue = Number(data.taxDue) || 0;
+        state.taxDebt = Number(data.taxDebt) || 0;
+        state.taxInterestAccrued = Number(data.taxInterestAccrued) || 0;
+        state.lastTaxYear = Number(data.lastTaxYear) || 0;
+        if (state.team) {
+          state.team.cash = Number(state.team.cash) || 0;
+          state.team.monthlyCost = Number(state.team.monthlyCost) || 0;
+          state.team.rating = Number(state.team.rating) || (teamsCatalog.find(t=>t.id===state.team.id)?.baseRating || 75);
+          state.team.baseIncome = state.team.baseIncome || Math.round((teamsCatalog.find(t=>t.id===state.team.id)?.price || 300000000) * 0.003);
+          state.team.stadiumSize = state.team.stadiumSize || 0;
+        }
+        // garantir teto
+        state.salary = Math.min(SALARY_CAP, state.salary);
+        isNewGame = false;
+      } catch (e) {
+        console.warn('Falha ao carregar save, iniciando novo jogo', e);
+      }
+    }
+
+    function log(message) {
+      const el = document.getElementById('log');
+      const item = document.createElement('div');
+      item.className = 'log-item';
+      const stamp = `M${state.month} • ${state.year}`;
+      item.innerHTML = `<span>${stamp}</span><div>${message}</div>`;
+      el.prepend(item);
+    }
+
+    function teamLog(message) {
+      const el = document.getElementById('teamLog');
+      if (!el) return;
+      const item = document.createElement('div');
+      item.className = 'team-log-item';
+      const stamp = `M${state.month} • ${state.year}`;
+      item.textContent = `[${stamp}] ${message}`;
+      el.prepend(item);
+    }
+
+    function updateUI() {
+      document.getElementById('timeLabel').textContent = `Mês ${state.month} • ${state.year}`;
+      document.getElementById('salary').textContent = fmtBRL(state.salary);
+      document.getElementById('brlBalance').textContent = fmtBRL(state.brl);
+      document.getElementById('usdBalance').textContent = fmtUSD(state.usd);
+      document.getElementById('eurBalance').textContent = fmtEUR(state.eur);
+      document.getElementById('gbpBalance').textContent = fmtGBP(state.gbp);
+      document.getElementById('clubCash').textContent = state.team ? fmtBRL(state.team.cash) : '—';
+      const bankBRL = document.getElementById('bankBRL');
+      if (bankBRL) bankBRL.textContent = fmtBRL(state.brl);
+      const bankUSD = document.getElementById('bankUSD');
+      if (bankUSD) bankUSD.textContent = fmtUSD(state.usd);
+      const bankEUR = document.getElementById('bankEUR');
+      if (bankEUR) bankEUR.textContent = fmtEUR(state.eur);
+      const bankGBP = document.getElementById('bankGBP');
+      if (bankGBP) bankGBP.textContent = fmtGBP(state.gbp);
+      const bankInvest = document.getElementById('bankInvest');
+      if (bankInvest) bankInvest.textContent = fmtBRL(state.invest);
+      const fxNowUSD = document.getElementById('fxNowUSD');
+      if (fxNowUSD) fxNowUSD.textContent = `R$ ${state.fxUSD.toFixed(4)}`;
+      const fxNowEUR = document.getElementById('fxNowEUR');
+      if (fxNowEUR) fxNowEUR.textContent = `R$ ${state.fxEUR.toFixed(4)}`;
+      const fxNowGBP = document.getElementById('fxNowGBP');
+      if (fxNowGBP) fxNowGBP.textContent = `R$ ${state.fxGBP.toFixed(4)}`;
+      const fxAvgUSD = document.getElementById('fxAvgUSD');
+      if (fxAvgUSD) fxAvgUSD.textContent = `Média 12m: R$ ${fxAverage(state.fxUSDHistory).toFixed(4)}`;
+      const fxAvgEUR = document.getElementById('fxAvgEUR');
+      if (fxAvgEUR) fxAvgEUR.textContent = `Média 12m: R$ ${fxAverage(state.fxEURHistory).toFixed(4)}`;
+      const fxAvgGBP = document.getElementById('fxAvgGBP');
+      if (fxAvgGBP) fxAvgGBP.textContent = `Média 12m: R$ ${fxAverage(state.fxGBPHistory).toFixed(4)}`;
+      const fxInfo = document.getElementById('fxInfo');
+      if (fxInfo) {
+        const u = state.fxUSDChange || 0;
+        const e = state.fxEURChange || 0;
+        const g = state.fxGBPChange || 0;
+        fxInfo.textContent = `Variações últimas: USD ${u>=0?'+':''}${u.toFixed(2)}% • EUR ${e>=0?'+':''}${e.toFixed(2)}% • GBP ${g>=0?'+':''}${g.toFixed(2)}% • Taxa serviço atual: ${state.feeRate.toFixed(2)}% (auto 1.20–3.50%).`;
+      }
+      const feeInput = document.getElementById('feeInput');
+      if (feeInput) feeInput.value = state.feeRate.toFixed(2);
+
+      const totalValue = portfolioValue();
+      const totalInvested = portfolioInvested();
+      const totalPL = totalValue - totalInvested;
+      const plText = `${totalPL >= 0 ? '+' : ''}${fmtBRL(totalPL)}`;
+
+      const select = document.getElementById('stockSelect');
+      const selectedTicker = select && select.value ? select.value : (state.stocks[0]?.ticker || '');
+      const selected = selectedTicker ? getStock(selectedTicker) : null;
+
+      document.getElementById('stockValue').textContent = fmtBRL(totalValue);
+      document.getElementById('stockValue2').textContent = fmtBRL(totalValue);
+      document.getElementById('stockPL').textContent = `P/L: ${plText}`;
+      document.getElementById('stockPL2').textContent = `P/L: ${plText}`;
+      const bankStocks = document.getElementById('bankStocks');
+      if (bankStocks) bankStocks.textContent = fmtBRL(totalValue);
+      const bankStocksPL = document.getElementById('bankStocksPL');
+      if (bankStocksPL) bankStocksPL.textContent = `P/L: ${plText}`;
+      const cmdVal = commodityValue();
+      const cmdInv = commodityInvested();
+      const cmdPL = cmdVal - cmdInv;
+      const cmdPLText = `${cmdPL >= 0 ? '+' : ''}${fmtBRL(cmdPL)}`;
+      const bankCmd = document.getElementById('bankCmd');
+      if (bankCmd) bankCmd.textContent = fmtBRL(cmdVal);
+      const bankCmdPL = document.getElementById('bankCmdPL');
+      if (bankCmdPL) bankCmdPL.textContent = `P/L: ${cmdPLText}`;
+      const bankClub = document.getElementById('bankClub');
+      if (bankClub) bankClub.textContent = state.team ? fmtBRL(state.team.cash) : '—';
+
+      if (selected) {
+        document.getElementById('stockPrice').textContent = fmtBRL(selected.price);
+        document.getElementById('stockShares').textContent = `${selected.shares.toFixed(2)} un`;
+      }
+
+      refreshCmdSelect();
+      const cmdSel = document.getElementById('cmdSelect');
+      const selectedCmdTicker = cmdSel && cmdSel.value ? cmdSel.value : (state.commodities[0]?.ticker || '');
+      const selectedCmd = selectedCmdTicker ? getCommodity(selectedCmdTicker) : null;
+      const cmdValueEl = document.getElementById('cmdValue');
+      if (cmdValueEl) cmdValueEl.textContent = fmtBRL(cmdVal);
+      const cmdPLEl = document.getElementById('cmdPL');
+      if (cmdPLEl) cmdPLEl.textContent = `P/L: ${cmdPLText}`;
+      const cmdValOv = document.getElementById('cmdValueOverview');
+      if (cmdValOv) cmdValOv.textContent = fmtBRL(cmdVal);
+      const cmdPLOv = document.getElementById('cmdPLOv');
+      if (cmdPLOv) cmdPLOv.textContent = `P/L: ${cmdPLText}`;
+      if (selectedCmd) {
+        const cp = document.getElementById('cmdPrice');
+        if (cp) cp.textContent = fmtBRL(selectedCmd.price);
+        const ch = document.getElementById('cmdHolding');
+        if (ch) ch.textContent = `${(selectedCmd.qty || 0).toFixed(2)} ${selectedCmd.unit || 'un'}`;
+      }
+
+      // Pilot UI
+      const stageMap = {
+        none: 'Não iniciado',
+        ground: 'Curso inicial',
+        private: 'Horas privadas',
+        'comm-ready': 'Pronto curso comercial',
+        comm: 'Horas comerciais',
+        job: 'Piloto comercial',
+      };
+      const stageEl = document.getElementById('pilotStageLabel');
+      if (stageEl) stageEl.textContent = stageMap[state.pilotStage] || '—';
+      const monthsEl = document.getElementById('pilotMonthsLabel');
+      if (monthsEl) {
+        monthsEl.textContent = state.pilotStage === 'ground' ? `${state.pilotMonthsLeft} meses restantes` : '';
+      }
+      const hoursEl = document.getElementById('pilotHoursLabel');
+      if (hoursEl) hoursEl.textContent = `${(state.pilotHoursCurrent||0).toFixed(1)} / ${(state.pilotTargetHours||0).toFixed(1)} h`;
+      const totalHoursEl = document.getElementById('pilotTotalHours');
+      if (totalHoursEl) totalHoursEl.textContent = `${(state.pilotTotalHours||0).toFixed(1)} h`;
+      const bar = document.getElementById('pilotBar');
+      if (bar) {
+        const pct = state.pilotTargetHours ? Math.min(100, (state.pilotHoursCurrent / state.pilotTargetHours) * 100) : 0;
+        bar.style.width = `${pct}%`;
+      }
+      const incomeEl = document.getElementById('pilotIncome');
+      const compEl = document.getElementById('pilotCompanyLabel');
+      if (state.pilotStage === 'job') {
+        const monthly = (state.pilotMonthlyHours || PILOT_DEFAULT_MONTHLY_HOURS) * state.pilotPayPerHour;
+        if (incomeEl) incomeEl.textContent = fmtBRL(monthly);
+        if (compEl) compEl.textContent = `${state.pilotCompany || 'Companhia aérea'} • ${fmtBRL(state.pilotPayPerHour)}/h`;
+      } else {
+        if (incomeEl) incomeEl.textContent = '—';
+        if (compEl) compEl.textContent = 'Complete os cursos para ser contratado.';
+      }
+
+      renderStockList();
+      renderCommodities();
+      renderStoreSection('cars', 'carsGrid', 'carsOwned');
+      renderStoreSection('planes', 'planesGrid', 'planesOwned');
+      renderStoreSection('boats', 'boatsGrid', 'boatsOwned');
+      renderRealEstate();
+      renderBusinessSection('br', 'bizBrGrid', 'bizBrOwned', true);
+      renderBusinessSection('eu', 'bizEuGrid', 'bizEuOwned', state.unlockEU);
+      renderBusinessSection('uk', 'bizUkGrid', 'bizUkOwned', state.unlockUK);
+      renderCompaniesOwned();
+      renderTeamInfo();
+
+      const realValue = state.properties.reduce((s, p) => s + convertToBRL(p.price, p.currency), 0);
+      const rents = rentTotals();
+      const realRent = rents.brlEq;
+      document.getElementById('realEstateValue').textContent = fmtBRL(realValue);
+      const rentParts = [];
+      if (rents.br) rentParts.push(fmtBRL(rents.br));
+      if (rents.usd) rentParts.push(fmtUSD(rents.usd));
+      if (rents.eur) rentParts.push(fmtEUR(rents.eur));
+      if (rents.gbp) rentParts.push(fmtGBP(rents.gbp));
+      const rentBreak = rentParts.length ? rentParts.join(' • ') : fmtBRL(0);
+      document.getElementById('realEstateRent').textContent = `Aluguel mensal: ${rentBreak} (≈ ${fmtBRL(realRent)})`;
+      const bizTotals = businessIncomeTotals();
+      document.getElementById('businessIncome').textContent = fmtBRL(bizTotals.brlEq);
+      const bizParts = [];
+      if (bizTotals.br) bizParts.push(fmtBRL(bizTotals.br));
+      if (bizTotals.eu) bizParts.push(fmtEUR(bizTotals.eu));
+      if (bizTotals.uk) bizParts.push(fmtGBP(bizTotals.uk));
+      const bizBreakEl = document.getElementById('businessIncomeBreakdown');
+      if (bizBreakEl) bizBreakEl.textContent = bizParts.length ? bizParts.join(' • ') : 'Sem empresas ainda.';
+      const unlockLabel = [];
+      unlockLabel.push('BR liberado');
+      unlockLabel.push(state.unlockEU ? 'EU liberada' : 'EU bloqueada');
+      unlockLabel.push(state.unlockUK ? 'UK liberada' : 'UK bloqueada');
+      document.getElementById('businessUnlock').textContent = unlockLabel.join(' • ');
+      const unlockEUStatus = document.getElementById('unlockEUStatus');
+      if (unlockEUStatus) unlockEUStatus.textContent = state.unlockEU ? 'Liberada' : 'Bloqueada';
+      const unlockUKStatus = document.getElementById('unlockUKStatus');
+      if (unlockUKStatus) unlockUKStatus.textContent = state.unlockUK ? 'Liberada' : 'Bloqueada';
+      const cmdTotalEl = document.getElementById('cmdValue');
+      if (cmdTotalEl) cmdTotalEl.textContent = fmtBRL(commodityValue());
+      const net = netWorthBRL();
+      const netEl = document.getElementById('netWorth');
+      if (netEl) netEl.textContent = fmtBRL(net);
+      renderRichList(net);
+      renderTaxUI();
+
+      const daysInMonth = 30;
+      const secondsPerMonth = 60;
+      const dayLength = secondsPerMonth / daysInMonth; // 2s = 1 dia
+      const currentDay = Math.min(daysInMonth, Math.floor(state.elapsedSec / dayLength) + 1);
+      const remainingSec = Math.max(0, secondsPerMonth - state.elapsedSec);
+      document.getElementById('dayLabel').textContent = `Dia ${currentDay}/${daysInMonth}`;
+      document.getElementById('secLabel').textContent = `Próx. mês em ${Math.ceil(remainingSec)}s`;
+      document.getElementById('dayProgress').style.width = `${(state.elapsedSec / secondsPerMonth) * 100}%`;
+    }
+
+    function depositSalary() {
+      state.brl += state.salary;
+      addTaxable(state.salary);
+      log(`Salário recebido: ${fmtBRL(state.salary)}`);
+    }
+
+    function applyInvestmentYield() {
+      if (state.invest <= 0) return;
+      const gain = state.invest * 0.01;
+      state.invest += gain;
+      log(`Rendimento de 1%: ${fmtBRL(gain)}`);
+    }
+
+    function updateStockPrices() {
+      state.stocks.forEach(s => {
+        const change = rand(-0.12, 0.12);
+        const old = s.price;
+        s.price = Math.max(1, +(s.price * (1 + change)).toFixed(2));
+        log(`Ação ${s.ticker} variou ${ (change*100).toFixed(2)}%: ${fmtBRL(old)} → ${fmtBRL(s.price)}`);
+      });
+    }
+
+    function payDividends() {
+      let totalDiv = 0;
+      state.stocks.forEach(s => {
+        const position = s.price * s.shares;
+        if (position <= 0) return;
+        const rate = rand(0, 0.007); // até 0,70% ao mês
+        const div = position * rate;
+        totalDiv += div;
+        log(`Dividendos ${s.ticker} ${ (rate*100).toFixed(3)}%: ${fmtBRL(div)} (creditado em BRL)`);
+      });
+      if (totalDiv > 0) {
+        state.brl += totalDiv;
+        log(`Total de dividendos no mês: ${fmtBRL(totalDiv)} adicionados à conta BRL.`);
+      }
+    }
+
+    function payRents() {
+      if (!state.properties || state.properties.length === 0) return;
+      let br = 0, usd = 0, eur = 0, gbp = 0;
+      state.properties.forEach(p => {
+        if (p.currency === 'USD') usd += p.rent;
+        else if (p.currency === 'EUR') eur += p.rent;
+        else if (p.currency === 'GBP') gbp += p.rent;
+        else br += p.rent;
+      });
+      if (br) state.brl += br;
+      if (usd) state.usd += usd;
+      if (eur) state.eur += eur;
+      if (gbp) state.gbp += gbp;
+      addTaxableByCurrency(br, 'BRL');
+      addTaxableByCurrency(usd, 'USD');
+      addTaxableByCurrency(eur, 'EUR');
+      addTaxableByCurrency(gbp, 'GBP');
+      const parts = [];
+      if (br) parts.push(fmtBRL(br));
+      if (usd) parts.push(fmtUSD(usd));
+      if (eur) parts.push(fmtEUR(eur));
+      if (gbp) parts.push(fmtGBP(gbp));
+      if (parts.length) log(`Aluguéis recebidos: ${parts.join(' • ')}.`);
+    }
+
+    function payBusinessIncome() {
+      if (!state.companies || state.companies.length === 0) return;
+      let br = 0, eu = 0, uk = 0;
+      state.companies.forEach(c => {
+        if (c.region === 'br') br += c.income;
+        if (c.region === 'eu') eu += c.income;
+        if (c.region === 'uk') uk += c.income;
+      });
+      if (br) state.brl += br;
+      if (eu) state.eur += eu;
+      if (uk) state.gbp += uk;
+      addTaxableByCurrency(br, 'BRL');
+      addTaxableByCurrency(eu, 'EUR');
+      addTaxableByCurrency(uk, 'GBP');
+      const parts = [];
+      if (br) parts.push(`BRL ${fmtBRL(br)}`);
+      if (eu) parts.push(`EUR ${fmtEUR(eu)}`);
+      if (uk) parts.push(`GBP ${fmtGBP(uk)}`);
+      if (parts.length) log(`Receita de empresas: ${parts.join(' • ')}.`);
+    }
+
+    function payTeamMonthly() {
+      if (!state.team) return;
+      const t = state.team;
+      const ticketIncome = estimateTicketIncome(t.rating);
+      const stadiumIncome = stadiumMonthlyIncome(t);
+      const baseIncome = t.baseIncome || 0;
+      const sponsorIncome = t.sponsorIncome || 0;
+      const totalIncome = ticketIncome + stadiumIncome + sponsorIncome + baseIncome;
+      const expenses = t.monthlyCost;
+      const net = totalIncome - expenses;
+
+      if (t.sponsorMonths > 0) t.sponsorMonths -= 1;
+      if (t.sponsorMonths === 0) t.sponsorIncome = 0;
+
+      t.cash += net;
+      const status = net >= 0 ? `+${fmtBRL(net)}` : `${fmtBRL(net)}`;
+      teamLog(`Receitas ${fmtBRL(totalIncome)} - custos ${fmtBRL(expenses)} = ${status}. Caixa: ${fmtBRL(t.cash)}.`);
+      // Se caixa negativo e houver saldo do investidor, abater automaticamente
+      if (t.cash < 0 && state.brl > 0) {
+        const abatimento = Math.min(state.brl, Math.abs(t.cash));
+        state.brl -= abatimento;
+        t.cash += abatimento;
+        teamLog(`Investidor cobriu ${fmtBRL(abatimento)} da dívida do clube. Caixa: ${fmtBRL(t.cash)}.`);
+      }
+    }
+
+    function simulateLeagueRound() {
+      if (!state.league || state.league.length === 0) resetLeague();
+      state.league.forEach(team => {
+        team.rating = effectiveTeamRating(team.id);
+        const pWin = Math.min(0.8, team.rating / 130);
+        const pDraw = 0.2;
+        const roll = Math.random();
+        let pts = 0;
+        if (roll < pWin) pts = 3;
+        else if (roll < pWin + pDraw) pts = 1;
+        const gf = Math.max(0, Math.round(rand(0, 2) + team.rating / 80));
+        const ga = Math.max(0, Math.round(rand(0, 2) + 0.8));
+        team.pts += pts;
+        team.gd += (gf - ga);
+      });
+    }
+
+    function runSeason() {
+      if (!state.league || state.league.length === 0) return;
+      const table = state.league
+        .slice()
+        .sort((a,b)=> b.pts - a.pts || b.gd - a.gd || b.rating - a.rating);
+      const podium = table.slice(0,3);
+      const payout = (place) => place===1?80000000:place===2?30000000:10000000;
+      podium.forEach((c, idx) => {
+        const place = idx+1;
+        const value = payout(place);
+        if (state.team && state.team.id === c.id) {
+          state.team.cash += value;
+          if (place === 1) state.team.titles += 1;
+          teamLog(`${c.name} terminou em ${place}º e recebeu ${fmtBRL(value)}${place===1?' (mais um título!)':''}`);
+        }
+      });
+      teamLog('Temporada do Brasileirão (10 meses) encerrada em dezembro.');
+      resetLeague();
+    }
+
+    function nextMonth() {
+      depositSalary();
+      applyInvestmentYield();
+      updateStockPrices();
+      updateCommodityPrices();
+      evolveFx('usd');
+      evolveFx('eur');
+      evolveFx('gbp');
+      evolveFeeRate();
+      payDividends();
+      payRents();
+      payBusinessIncome();
+      payTeamMonthly();
+      state.pilotFlownMonth = 0;
+      if (state.pilotStage === 'ground') {
+        state.pilotMonthsLeft = Math.max(0, (state.pilotMonthsLeft || 0) - 1);
+        if (state.pilotMonthsLeft === 0) {
+          state.pilotStage = 'private';
+          pilotLog('Curso inicial concluído! Agora compre horas de voo (40h) para avançar.');
+        }
+      }
+      if (state.month === SEASON_START_MONTH) {
+        resetLeague();
+      }
+      if (state.month >= SEASON_START_MONTH && state.month <= SEASON_END_MONTH) {
+        simulateLeagueRound();
+      }
+      // Temporada do Brasileirão dura 10 meses (março a dezembro). Campeão revelado em dezembro.
+      if (state.month === 12) {
+        runSeason();
+      }
+      const netNow = netWorthBRL();
+      evolveRichList(netNow);
+      state.month += 1;
+      if (state.month > 12) {
+        assessTaxes();
+        state.month = 1;
+        state.year += 1;
+        if (state.salary >= SALARY_CAP) {
+          log(`Salário atingiu o teto de ${fmtBRL(SALARY_CAP)} e não aumenta mais.`);
+        } else {
+          const factor = 1 + rand(0.07, 0.50);
+          const old = state.salary;
+          state.salary = Math.min(SALARY_CAP, Math.round(state.salary * factor));
+          const pct = ((state.salary - old) / old) * 100;
+          log(`Reajuste anual: ${fmtBRL(old)} → ${fmtBRL(state.salary)} (${pct.toFixed(1)}%)`);
+        }
+      }
+      updateUI();
+      saveState();
+    }
+
+    function startTimers() {
+      stopTimers();
+      monthTimer = setInterval(() => {
+        state.elapsedSec = 0;
+        nextMonth();
+      }, 60000);
+      secondTimer = setInterval(() => {
+        state.elapsedSec = Math.min(60, state.elapsedSec + 1);
+        updateUI();
+      }, 1000);
+    }
+
+    function stopTimers() {
+      clearInterval(monthTimer);
+      clearInterval(secondTimer);
+    }
+
+    let monthTimer, secondTimer;
+
+    document.getElementById('skipMonth').onclick = () => {
+      state.elapsedSec = 0;
+      nextMonth();
+    };
+
+    document.getElementById('toggleClock').onclick = () => {
+      state.running = !state.running;
+      if (state.running) {
+        startTimers();
+        log('Relógio retomado.');
+      } else {
+        stopTimers();
+        log('Relógio pausado.');
+      }
+    };
+
+    // Garantir que os timers não fiquem duplicados após mudança de aba
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopTimers();
+      } else if (state.running) {
+        startTimers();
+      }
+    });
+
+    function getInputs() {
+      const amount = Number(document.getElementById('amountInput').value) || 0;
+      const fee = typeof state.feeRate === 'number' ? state.feeRate : (Number(document.getElementById('feeInput').value) || 0);
+      return { amount, fee };
+    }
+
+    // Navegação por abas
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.getAttribute('data-panel') === target));
+      });
+    });
+
+    document.getElementById('resetGame').onclick = () => {
+      const sure = confirm('Resetar jogo? Todo o progresso salvo será perdido.');
+      if (!sure) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    };
+
+    function doConvert(from, to, amount, feeRateOverride) {
+      const fee = typeof feeRateOverride === 'number' ? feeRateOverride : state.feeRate;
+      if (from === to) { log('Escolha contas diferentes para converter.'); return; }
+      if (amount <= 0) return;
+      const feeFactor = Math.max(0, 1 - fee / 100);
+      const brlPer = {
+        BRL: 1,
+        USD: state.fxUSD,
+        EUR: state.fxEUR,
+        GBP: state.fxGBP
+      };
+      if (!brlPer[from] || !brlPer[to]) { log('Câmbio indisponível.'); return; }
+      const fromBal = from === 'BRL' ? state.brl : from === 'USD' ? state.usd : from === 'EUR' ? state.eur : state.gbp;
+      if (amount > fromBal) {
+        log(`Saldo insuficiente em ${from}.`);
+        return;
+      }
+      const amountBRL = from === 'BRL' ? amount : amount * brlPer[from];
+      const received = to === 'BRL' ? amountBRL : amountBRL / brlPer[to];
+      const afterFee = received * feeFactor;
+
+      if (from === 'BRL') state.brl -= amount;
+      else if (from === 'USD') state.usd -= amount;
+      else if (from === 'EUR') state.eur -= amount;
+      else if (from === 'GBP') state.gbp -= amount;
+
+      if (to === 'BRL') state.brl += afterFee;
+      else if (to === 'USD') state.usd += afterFee;
+      else if (to === 'EUR') state.eur += afterFee;
+      else if (to === 'GBP') state.gbp += afterFee;
+
+      const fmtMap = { BRL: fmtBRL, USD: fmtUSD, EUR: fmtEUR, GBP: fmtGBP };
+      log(`Convertido ${fmtMap[from](amount)} → ${fmtMap[to](afterFee)} (taxa ${fee.toFixed(2)}%, câmbio via BRL).`);
+      updateUI();
+      saveState();
+    }
+
+    document.getElementById('convertNow').onclick = () => {
+      const { amount, fee } = getInputs();
+      const from = document.getElementById('convFrom').value;
+      const to = document.getElementById('convTo').value;
+      doConvert(from, to, amount, fee);
+    };
+    document.getElementById('buyUSD').onclick = () => {
+      const { amount, fee } = getInputs();
+      doConvert('BRL', 'USD', amount, fee);
+      document.getElementById('convFrom').value = 'BRL';
+      document.getElementById('convTo').value = 'USD';
+    };
+    document.getElementById('buyEUR').onclick = () => {
+      const { amount, fee } = getInputs();
+      doConvert('BRL', 'EUR', amount, fee);
+      document.getElementById('convFrom').value = 'BRL';
+      document.getElementById('convTo').value = 'EUR';
+    };
+    document.getElementById('buyGBP').onclick = () => {
+      const { amount, fee } = getInputs();
+      doConvert('BRL', 'GBP', amount, fee);
+      document.getElementById('convFrom').value = 'BRL';
+      document.getElementById('convTo').value = 'GBP';
+    };
+
+    document.getElementById('invest').onclick = () => {
+      const { amount } = getInputs();
+      if (amount <= 0) return;
+      if (amount > state.brl) { log('Saldo BRL insuficiente para aplicar.'); return; }
+      state.brl -= amount;
+      state.invest += amount;
+      log(`Aplicado ${fmtBRL(amount)} em investimentos.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('redeem').onclick = () => {
+      const { amount } = getInputs();
+      if (amount <= 0) return;
+      if (amount > state.invest) { log('Saldo investido insuficiente.'); return; }
+      state.invest -= amount;
+      state.brl += amount;
+      log(`Resgatado ${fmtBRL(amount)} para conta BRL.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('unlockEU').onclick = () => {
+      const cost = 2000000;
+      if (state.unlockEU) { log('Europa já liberada.'); return; }
+      if (state.eur < cost) { log('Saldo EUR insuficiente para liberar Europa.'); return; }
+      state.eur -= cost;
+      state.unlockEU = true;
+      log(`Europa liberada por €2.000.000.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('unlockUK').onclick = () => {
+      const cost = 2000000;
+      if (state.unlockUK) { log('Reino Unido já liberado.'); return; }
+      if (state.gbp < cost) { log('Saldo GBP insuficiente para liberar Reino Unido.'); return; }
+      state.gbp -= cost;
+      state.unlockUK = true;
+      log(`Reino Unido liberado por £2.000.000.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('buyStock').onclick = () => {
+      const amount = Number(document.getElementById('stockBuyAmount').value) || 0;
+      if (amount <= 0) return;
+      if (amount > state.brl) { log('Saldo BRL insuficiente para comprar ações.'); return; }
+      const ticker = document.getElementById('stockSelect').value;
+      const stock = getStock(ticker) || state.stocks[0];
+      if (!stock) return;
+      const shares = amount / stock.price;
+      state.brl -= amount;
+      stock.shares += shares;
+      stock.invested += amount;
+      log(`Comprou ${shares.toFixed(2)} ações de ${stock.ticker} por ${fmtBRL(amount)} (${fmtBRL(stock.price)} cada).`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('sellStock').onclick = () => {
+      const qty = Number(document.getElementById('stockSellQty').value) || 0;
+      if (qty <= 0) return;
+      const ticker = document.getElementById('stockSelect').value;
+      const stock = getStock(ticker) || state.stocks[0];
+      if (!stock) return;
+      if (qty > stock.shares) { log('Quantidade maior que o que você possui.'); return; }
+      const proceeds = qty * stock.price;
+      const oldShares = stock.shares;
+      stock.shares -= qty;
+      state.brl += proceeds;
+      if (oldShares > 0) {
+        stock.invested = stock.invested * (stock.shares / oldShares);
+      }
+      log(`Vendeu ${qty.toFixed(2)} ações de ${stock.ticker} por ${fmtBRL(proceeds)}.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('buyCmd').onclick = () => {
+      const amount = Number(document.getElementById('cmdBuyAmount').value) || 0;
+      if (amount <= 0) return;
+      if (amount > state.brl) { log('Saldo BRL insuficiente para comprar commodities.'); return; }
+      const ticker = document.getElementById('cmdSelect').value;
+      const cmd = getCommodity(ticker) || state.commodities[0];
+      if (!cmd) return;
+      const qty = amount / cmd.price;
+      state.brl -= amount;
+      cmd.qty += qty;
+      cmd.invested += amount;
+      log(`Comprou ${qty.toFixed(2)} ${cmd.unit||'un'} de ${cmd.name} por ${fmtBRL(amount)} (${fmtBRL(cmd.price)} cada).`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('sellCmd').onclick = () => {
+      const qty = Number(document.getElementById('cmdSellQty').value) || 0;
+      if (qty <= 0) return;
+      const ticker = document.getElementById('cmdSelect').value;
+      const cmd = getCommodity(ticker) || state.commodities[0];
+      if (!cmd) return;
+      if (qty > cmd.qty) { log('Quantidade maior que o que você possui.'); return; }
+      const proceeds = qty * cmd.price;
+      const oldQty = cmd.qty;
+      cmd.qty -= qty;
+      state.brl += proceeds;
+      if (oldQty > 0) {
+        cmd.invested = cmd.invested * (cmd.qty / oldQty);
+      }
+      log(`Vendeu ${qty.toFixed(2)} ${cmd.unit||'un'} de ${cmd.name} por ${fmtBRL(proceeds)}.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('buyTeam').onclick = () => {
+      const id = document.getElementById('teamSelect').value;
+      const teamData = teamsCatalog.find(t => t.id === id);
+      if (!teamData) return;
+      if (state.team) { log('Você já possui um time.'); return; }
+      if (state.brl < teamData.price) { log('Saldo BRL insuficiente para comprar esse time.'); return; }
+      state.brl -= teamData.price;
+      state.team = {
+        id: teamData.id,
+        name: teamData.name,
+        rating: teamData.baseRating,
+        titles: 0,
+        cash: 0,
+        monthlyCost: teamData.monthlyCost,
+        stadiumBuilt: false,
+        stadiumIncome: 0,
+        stadiumSize: 0,
+        sponsorIncome: 0,
+        sponsorMonths: 0,
+        baseIncome: Math.round(teamData.price * 0.003) // 0,3% ao mês
+      };
+      log(`Você comprou o ${teamData.name} por ${fmtBRL(teamData.price)}.`);
+      teamLog(`Clube adquirido: ${teamData.name}.`);
+      if (!state.league || state.league.length === 0) resetLeague();
+      const slot = state.league.find(t => t.id === teamData.id);
+      if (slot) slot.rating = state.team.rating;
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('investTeam').onclick = () => {
+      if (!state.team) { log('Compre um time primeiro.'); return; }
+      const amount = Number(document.getElementById('teamInvestAmount').value) || 0;
+      if (amount <= 0) return;
+      if (amount > state.brl) { log('Saldo BRL insuficiente para investir.'); return; }
+      state.brl -= amount;
+      state.team.cash += amount;
+      // Efeito dinâmico: maior valor = ganho maior, mas com retorno decrescente
+      const gain = Math.min(10, Math.log1p(amount / 5000000) * 5); // log suaviza, cap +10
+      state.team.rating = Math.min(99, state.team.rating + gain);
+      // Receita base cresce 2% do aporte
+      const incomeBoost = amount * 0.02;
+      state.team.baseIncome += incomeBoost;
+      // Folha salarial cresce 0,2% do aporte
+      const costBoost = amount * 0.002;
+      state.team.monthlyCost += costBoost;
+      log(`Investiu ${fmtBRL(amount)} no ${state.team.name}.`);
+      teamLog(`Investimento ${fmtBRL(amount)} → Rating +${gain.toFixed(2)} (agora ${state.team.rating.toFixed(1)}), receita base +${fmtBRL(incomeBoost)}, custos +${fmtBRL(costBoost)}.`);
+      // atualizar rating na tabela
+      const slot = state.league.find(t => t.id === state.team.id);
+      if (slot) slot.rating = state.team.rating;
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('buildStadium').onclick = () => {
+      if (!state.team) { log('Compre um time primeiro.'); return; }
+      if (state.team.stadiumBuilt) { log('Estádio já construído.'); return; }
+      const cost = STADIUM_COST; // 500M
+      const clubCash = Number(state.team.cash) || 0;
+      const investorCash = Number(state.brl) || 0;
+      if (clubCash + investorCash < cost) {
+        log('Saldo insuficiente (clube + investidor) para construir estádio.');
+        return;
+      }
+      let faltante = cost;
+      const payClub = Math.min(clubCash, faltante);
+      state.team.cash -= payClub;
+      faltante -= payClub;
+      if (faltante > 0) {
+        state.brl -= faltante;
+        faltante = 0;
+      }
+      state.team.stadiumBuilt = true;
+      state.team.stadiumSize = 50000 + Math.round(state.team.rating * 400); // capacidade inicial
+      state.team.stadiumIncome = stadiumMonthlyIncome(state.team);
+      log(`Estádio próprio construído! Custo ${fmtBRL(cost)}. Receita estimada de estádio: ${fmtBRL(state.team.stadiumIncome)} por mês.`);
+      teamLog(`Estádio concluído. Capacidade ${state.team.stadiumSize.toLocaleString('pt-BR')} assentos. Receita estimada ${fmtBRL(state.team.stadiumIncome)}.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('signSponsor').onclick = () => {
+      if (!state.team) { log('Compre um time primeiro.'); return; }
+      const sponsor = Math.round(rand(2000000, 8000000));
+      state.team.sponsorIncome = sponsor;
+      state.team.sponsorMonths = 12;
+      log(`Novo patrocínio fechado: ${fmtBRL(sponsor)} por mês por 12 meses.`);
+      teamLog(`Patrocínio: ${fmtBRL(sponsor)} por mês por 12 meses.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('depositClub').onclick = () => {
+      if (!state.team) { log('Compre um time primeiro.'); return; }
+      const amount = Number(document.getElementById('clubTransferAmount').value) || 0;
+      if (amount <= 0) return;
+      state.brl -= amount; // pode ficar negativo para representar dívida do investidor
+      state.team.cash += amount;
+      teamLog(`Investidor depositou ${fmtBRL(amount)} no caixa do clube.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('withdrawClub').onclick = () => {
+      if (!state.team) { log('Compre um time primeiro.'); return; }
+      const amount = Number(document.getElementById('clubTransferAmount').value) || 0;
+      if (amount <= 0) return;
+      state.team.cash -= amount; // pode ficar negativo e será quitado com receitas futuras
+      state.brl += amount;
+      teamLog(`Investidor sacou ${fmtBRL(amount)} do caixa do clube.`);
+      updateUI();
+      saveState();
+    };
+
+    document.getElementById('payTaxNow').onclick = () => {
+      const total = state.taxDue + state.taxDebt;
+      if (total <= 0) { log('Nenhum imposto pendente.'); return; }
+      payTax(total);
+    };
+
+    document.getElementById('payTaxCustom').onclick = () => {
+      const val = Number(document.getElementById('taxPayInput').value) || 0;
+      if (val <= 0) { log('Informe um valor maior que zero para pagar.'); return; }
+      payTax(val);
+    };
+
+    document.getElementById('taxModalPay').onclick = () => {
+      payTax(state.taxDue + state.taxDebt);
+      closeTaxModal();
+    };
+
+    document.getElementById('taxModalClose').onclick = closeTaxModal;
+
+    document.getElementById('startPilotGround').onclick = () => startPilotGround();
+    document.getElementById('buyPilotHours').onclick = () => {
+      const qty = Number(document.getElementById('pilotHourBuy').value) || 0;
+      buyPilotHours(qty);
+    };
+    document.getElementById('startCommercial').onclick = () => startCommercialCourse();
+    document.getElementById('upgradeJet').onclick = () => upgradeJetRating();
+    document.getElementById('pilotMonthlyHours').onchange = (e) => {
+      const v = Number(e.target.value) || PILOT_DEFAULT_MONTHLY_HOURS;
+      state.pilotMonthlyHours = Math.max(1, Math.min(PILOT_MAX_MONTHLY_HOURS, v));
+      saveState();
+      renderTaxUI();
+    };
+    document.getElementById('flyPilot').onclick = () => {
+      if (state.pilotStage !== 'job') { pilotLog('Você precisa estar empregado para voar pela empresa.'); return; }
+      const plan = Math.min(PILOT_MAX_MONTHLY_HOURS, Math.max(1, Number(document.getElementById('pilotMonthlyHours').value) || PILOT_DEFAULT_MONTHLY_HOURS));
+      const remaining = PILOT_MAX_MONTHLY_HOURS - (state.pilotFlownMonth || 0);
+      const hours = Math.min(plan, remaining);
+      if (hours <= 0) { pilotLog('Limite mensal de 50h atingido. Aguarde o próximo mês.'); return; }
+      const pay = hours * state.pilotPayPerHour;
+      state.pilotFlownMonth = (state.pilotFlownMonth || 0) + hours;
+      state.pilotTotalHours += hours;
+      state.pilotJobHours = (state.pilotJobHours || 0) + hours;
+      state.brl += pay;
+      state.pilotTotalEarned += pay;
+      addTaxable(pay);
+      checkPilotPromotion();
+      pilotLog(`Voou ${hours.toFixed(1)}h na companhia e recebeu ${fmtBRL(pay)}.`);
+      saveState();
+      renderTaxUI();
+    };
+
+    document.getElementById('adminAdd').onclick = () => {
+      const pass = document.getElementById('adminPass').value.trim();
+      const amount = Number(document.getElementById('adminAmount').value) || 0;
+      if (pass !== ADMIN_PASS) { log('Senha incorreta.'); return; }
+      if (amount <= 0) { log('Valor inválido.'); return; }
+      state.brl += amount;
+      log(`Admin adicionou ${fmtBRL(amount)} ao saldo BRL.`);
+      updateUI();
+      saveState();
+    };
+
+    document.body.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-buy]');
+      if (!btn) return;
+      const type = btn.getAttribute('data-buy');
+      const id = btn.getAttribute('data-id');
+      const catalog = storeCatalog[type];
+      if (!catalog) return;
+      const item = catalog.find(i => i.id === id);
+      if (!item) return;
+      if (type === 'realestate') {
+        // evitar duplicar mesmo imóvel
+        if (state.properties.some(p => p.id === item.id)) {
+          log('Você já possui esse imóvel.');
+          return;
+        }
+        const curr = item.currency || 'BRL';
+        const balance = curr === 'USD' ? state.usd : curr === 'EUR' ? state.eur : curr === 'GBP' ? state.gbp : state.brl;
+        if (balance < item.price) {
+          log('Saldo insuficiente para comprar este imóvel.');
+          return;
+        }
+        if (curr === 'USD') state.usd -= item.price;
+        else if (curr === 'EUR') state.eur -= item.price;
+        else if (curr === 'GBP') state.gbp -= item.price;
+        else state.brl -= item.price;
+        state.properties.push({ id: item.id, name: item.name, price: item.price, rent: item.rent, city: item.city, address: item.address, currency: curr });
+        log(`Comprou ${item.name} por ${fmtByCurrency(item.price, curr)}. Aluguel mensal: ${fmtByCurrency(item.rent, curr)}.`);
+      } else {
+        if (state.brl < item.price) {
+          log(`Saldo insuficiente para comprar ${item.name}.`);
+          return;
+        }
+        state.brl -= item.price;
+        state[type].push({ id: item.id, name: item.name, price: item.price });
+        log(`Comprou ${item.name} por ${fmtBRL(item.price)} (aba Loja).`);
+      }
+      updateUI();
+      saveState();
+    });
+
+    document.body.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-buybiz]');
+      if (!btn) return;
+      const region = btn.getAttribute('data-buybiz');
+      const id = btn.getAttribute('data-id');
+      if (region === 'eu' && !state.unlockEU) { log('Libere Europa para comprar.'); return; }
+      if (region === 'uk' && !state.unlockUK) { log('Libere Reino Unido para comprar.'); return; }
+      const catalog = businessCatalog[region];
+      if (!catalog) return;
+      const item = catalog.find(i => i.id === id);
+      if (!item) return;
+      const balance = region === 'eu' ? state.eur : region === 'uk' ? state.gbp : state.brl;
+      if (balance < item.price) {
+        log('Saldo insuficiente para comprar esta empresa.');
+        return;
+      }
+      // debitar
+      if (region === 'eu') state.eur -= item.price;
+      else if (region === 'uk') state.gbp -= item.price;
+      else state.brl -= item.price;
+      state.companies.push({ id: item.id, name: item.name, price: item.price, income: item.income, region });
+      const fmtMap = { br: fmtBRL, eu: fmtEUR, uk: fmtGBP };
+      log(`Comprou ${item.name} por ${fmtMap[region](item.price)}. Receita mensal ${fmtMap[region](item.income)}.`);
+      updateUI();
+      saveState();
+    });
+
+    // Sub-abas da loja
+    document.body.addEventListener('click', (e) => {
+      const btn = e.target.closest('.subtab-btn');
+      if (!btn) return;
+      const target = btn.getAttribute('data-subtab');
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.subpanel').forEach(p => p.classList.toggle('active', p.getAttribute('data-subpanel') === target));
+    });
+
+    // Inicializa a UI
+    loadState();
+    if (isNewGame) {
+      depositSalary();
+      resetLeague();
+    }
+    if (!state.league || state.league.length === 0) resetLeague();
+    refreshStockSelect();
+    refreshTeamSelect();
+    renderStockList();
+    renderStoreSection('cars', 'carsGrid', 'carsOwned');
+    renderStoreSection('planes', 'planesGrid', 'planesOwned');
+    renderStoreSection('boats', 'boatsGrid', 'boatsOwned');
+    renderRealEstate();
+    renderBusinessSection('br', 'bizBrGrid', 'bizBrOwned', true);
+    renderBusinessSection('eu', 'bizEuGrid', 'bizEuOwned', state.unlockEU);
+    renderBusinessSection('uk', 'bizUkGrid', 'bizUkOwned', state.unlockUK);
+    updateUI();
+    saveState();
+    startTimers();
+  </script>
+</body>
+</html>
